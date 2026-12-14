@@ -1,0 +1,28 @@
+{
+  "guests": [
+    {
+      "name": "Dr. Roshan Bijlee K N",
+      "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6411.WEBP"
+    },
+    {
+      "name": "Rahman Mundodan",
+      "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6410.WEBP"
+    },
+    {
+      "name": "A Abdul Latheef",
+      "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6408.WEBP"
+    },
+    {
+      "name": "Athira Gopinath",
+      "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6409.WEBP"
+    },
+    {
+      "name": "Salam M",
+      "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6407.WEBP"
+    },
+    {
+      "name": "Dr. Gopiraj P V",
+      "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6419.WEBP"
+    }
+  ]
+}
