@@ -25,20 +25,20 @@ body {margin:0;font:400 17px/1.5 'Familjen Grotesk',Arial,sans-serif;color:var(-
 a {color:inherit;text-decoration:none}
 img {display:block;width:100%;height:auto}
 button {color:inherit;font:inherit;cursor:pointer}
-a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #a17ded;outline-offset:4px}
+button:focus-visible,summary:focus-visible {outline:3px solid #a17ded;outline-offset:4px}
 h1,h2,h3,p,figure {margin:0}
 h1,h2 {font-weight:500;letter-spacing:-.065em;line-height:1}
 em {font:italic 400 1.12em/.95 'Instrument Serif',Georgia,serif;letter-spacing:-.035em;color:var(--purple)}
 .wrap {width:min(1220px,90%);margin:auto}
-.bar,nav,.brand,.heading,footer .wrap,.controls {display:flex;align-items:center;justify-content:space-between;gap:22px}
+.bar,nav,.brand,.heading,footer .wrap {display:flex;align-items:center;justify-content:space-between;gap:22px}
 header {position:sticky;top:0;z-index:3;background:#fff;border-bottom:1px solid var(--rule)}
 .bar {min-height:76px}
 .brand {gap:10px;font-size:24px;font-weight:700;letter-spacing:-.055em}
 .mark {width:48px;height:48px;overflow:hidden;border-radius:50%;background:#281641;position:relative}
 .mark img {position:absolute;width:151%;left:50%;top:50%;transform:translate(-50%,-50%)}
 nav {font-size:15px;font-weight:500;gap:clamp(16px,3vw,44px)}
-nav a {position:relative;padding:11px 0}
-nav a::after {
+nav button {position:relative;padding:11px 0}
+nav button::after {
   content:"";
   position:absolute;
   bottom:4px;
@@ -49,9 +49,9 @@ nav a::after {
   transform-origin:left;
   transition:transform .22s var(--ease);
 }
-nav a:hover::after, nav a[aria-current]::after {transform:scaleX(1)}
-nav a[aria-current] {color:var(--purple)}
-footer a:hover,.text-link:hover {text-decoration:underline;text-underline-offset:5px}
+nav button:hover::after, nav button[aria-current]::after {transform:scaleX(1)}
+nav button[aria-current] {color:var(--purple)}
+footer button:hover {text-decoration:underline;text-underline-offset:5px}
 .hero {background:#eee8fa;border-bottom:1px solid #dfd4f1}
 .cover {
   display:grid;
@@ -72,37 +72,24 @@ h1 em {display:block;color:#6235a8}
 .watch {gap:9px;color:#4f278b}
 .watch::before {content:"";border-left:10px solid;border-block:6px solid transparent}
 .watch:hover {text-decoration:underline;text-underline-offset:5px}
-.shot {display:block;overflow:hidden;position:relative;border-radius:8px;background:#e9e1f0;cursor:zoom-in}
+.shot {display:block;overflow:hidden;position:relative;border-radius:8px;background:#e9e1f0;cursor:default}
 .shot img {aspect-ratio:3/2;object-fit:cover;transition:transform .65s var(--ease)}
 .shot:hover img {transform:scale(1.035)}
-.shot::after {
-  content:'↗';
-  position:absolute;
-  right:14px;
-  bottom:14px;
-  background:#fff;
-  color:var(--ink);
-  border-radius:50%;
-  width:38px;
-  height:38px;
-  display:grid;
-  place-items:center;
-  transition:transform .25s;
-}
-.shot:hover::after {transform:translateY(-4px)}
 .cover figure {min-width:0}
 .cover .shot {border-radius:105px 10px 10px 10px}
 .cover .shot img {object-position:center}
 .cover figcaption {display:flex;align-items:center;gap:10px;margin-top:14px}
 .cover figcaption strong {flex:1;font-weight:500}
 .cover figcaption span {color:#624f80;font-size:14px;font-variant-numeric:tabular-nums}
-.cover button {width:42px;height:42px;border:1px solid #bda8dc;border-radius:50%;background:#eee8fa;font-size:22px;transition:background .2s,color .2s}
-.cover button:hover {background:var(--ink);color:white}
+.cover figcaption button {flex:0 0 44px;width:44px;height:44px;border:1px solid #bda8dc;border-radius:50%;background:#eee8fa;font-size:22px;transition:background .2s,color .2s}
+.cover figcaption button:hover {background:var(--ink);color:white}
 .section {padding-block:var(--space)}
-h2 {font-size:clamp(40px,5.2vw,76px)}
+h2 {font-size:clamp(38px,5.2vw,76px)}
+h2 em {letter-spacing:-.022em}
+.heading h2 em {margin-inline-start:.06em}
 .heading {align-items:end;margin-bottom:clamp(24px,3vw,44px)}
 .heading p,.film p {max-width:46ch;color:var(--muted);font-size:clamp(17px,1.4vw,20px)}
-.album,.people,.roster {display:grid;gap:clamp(14px,1.7vw,26px);grid-template-columns:repeat(3,minmax(0,1fr))}
+.album,.people {display:grid;gap:clamp(14px,1.7vw,26px);grid-template-columns:repeat(3,minmax(0,1fr))}
 .album {grid-template-columns:repeat(12,minmax(0,1fr));row-gap:32px}
 .album figure {grid-column:span 4}
 .album figure:nth-child(1),.album figure:nth-child(6) {grid-column:span 7}
@@ -135,13 +122,6 @@ summary {font-size:clamp(23px,3vw,36px);letter-spacing:-.04em;cursor:pointer;pad
 .faculty-card {display:grid;gap:4px;padding-block:14px;border-top:1px solid var(--rule)}
 footer {background:var(--light);font-size:15px}
 footer .wrap {padding-block:30px;flex-wrap:wrap}
-dialog {border:0;background:#130b20;color:white;width:min(1100px,96vw);padding:6px;max-width:100vw}
-dialog::backdrop {background:#130b20}
-body:has(dialog[open]) {overflow:hidden}
-dialog img {object-fit:contain;max-height:70dvh;touch-action:pan-y pinch-zoom}
-.controls {justify-content:center;margin-top:16px;gap:14px}
-.controls button {width:44px;height:44px;border-radius:50%;border:1px solid #a292b9;background:#130b20;font-size:22px}
-.controls button:hover {background:#553788}
 @media(max-width:960px){
   #guests .people {grid-template-columns:repeat(2,1fr)}
   .actions {gap:14px}
@@ -172,8 +152,8 @@ dialog img {object-fit:contain;max-height:70dvh;touch-action:pan-y pinch-zoom}
   .actions {margin-top:20px;gap:20px}
   .meta {font-size:12px;letter-spacing:.02em}
   .cover {padding-block:34px}
-  nav a {padding:6px 0}
-  nav a::after {bottom:0}
+  nav button {padding:6px 0}
+  nav button::after {bottom:0}
   #guests article {display:block}
   #guests img {margin-bottom:16px;width:83%}
   .album figcaption {font-size:15px}
@@ -182,27 +162,166 @@ dialog img {object-fit:contain;max-height:70dvh;touch-action:pan-y pinch-zoom}
   iframe {max-width:390px;margin:auto;height:clamp(540px,168vw,690px)}
 }
 @media(max-width:560px){
-  .album,.roster {grid-template-columns:1fr}
+  .album {grid-template-columns:1fr}
   .album {gap:28px}
   .album figure:nth-child(n) {grid-column:1/-1}
   .roster {gap:0}
 }
 @media(prefers-reduced-motion:no-preference){
   @keyframes rise {from {opacity:0;transform:translateY(14px)} to {opacity:1;transform:none}}
-  .cover>div,dialog[open] {animation:rise .45s var(--ease)}
+  .cover>div {animation:rise .45s var(--ease)}
   .cover figure {animation:rise .65s var(--ease)}
 }
 @media(prefers-reduced-motion:reduce){
   html {scroll-behavior:auto}
   * {transition:none!important}
 }
+[hidden] { display:none !important }
+nav button,.watch,.back-top { border:0;background:none;padding-inline:0 }
+.pill { border:0 }
+nav button:active,.rail-controls button:active,.cover figcaption button:active { transform:scale(.94) }
+.menu-toggle { display:none }
+.recap {
+  display:grid;
+  grid-template-columns:1.35fr 1fr;
+  gap:28px;
+  padding:20px 0 28px;
+  margin-bottom:18px;
+  border-top:1px solid var(--rule);
+  color:var(--muted);
+}
+.rail { position:relative;container-type:inline-size }
+.rail-controls { display:flex;justify-content:flex-end;gap:8px;margin-bottom:14px }
+.rail-controls button,.reel-reset {
+  min-width:44px;min-height:44px;padding:0 12px;border:1px solid #cabadd;border-radius:24px;background:#fff;
+  transition:background .2s,transform .2s;
+}
+.rail-controls button:hover { background:#eadff9 }
+.rail-window { overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#bfa7dc transparent;cursor:grab;outline-offset:4px;touch-action:pan-x pan-y }
+.rail-window.dragging { cursor:grabbing;user-select:none }
+#makers .rail .people,#guests .rail .people { display:flex;width:max-content;gap:18px;align-items:stretch;padding:4px 4px 18px }
+.rail .people article,#guests .rail .people article {
+  display:block;
+  flex:0 0 auto;
+  width:max(154px,calc((100cqw - 80px) / 5));
+  padding:12px 12px 18px;
+  border:1px solid var(--rule);
+  border-radius:16px;
+  background:#fff;
+}
+.rail img { pointer-events:none;width:100%;object-fit:contain }
+#guests .rail img { width:100%;aspect-ratio:1;margin:0;border-radius:50%;grid-row:auto }
+#guests .rail h3 { margin-top:14px }
+.rail article:hover { border-color:#ab89ce }
+.reel-frame { width:min(100%,394px);margin-inline:auto }
+.reel-cover {
+  position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/5;
+  isolation:isolate;overflow:hidden;border:1px solid #a283c2;border-radius:16px;background:#402759;color:#fff;
+}
+.reel-cover img,.reel-cover::before { position:absolute;inset:0;width:100%;height:100%;z-index:-1 }
+.reel-cover img { object-fit:cover;object-position:48% center;transition:transform .45s var(--ease) }
+.reel-cover::before { content:"";z-index:0;background:linear-gradient(transparent 35%,#201136e8) }
+.reel-cover:hover img { transform:scale(1.05) }
+.reel-play {
+  display:grid;place-items:center;z-index:1;width:68px;height:68px;padding-left:4px;
+  border-radius:50%;background:#fff;color:#4f278b;font-size:23px;box-shadow:0 8px 40px #21122b48;
+  transition:transform .22s;
+}
+.reel-cover:hover .reel-play { transform:scale(1.11) }
+.reel-label { position:absolute;bottom:24px;inset-inline:12px;font-weight:600 }
+.reel-reset { display:block;margin:14px auto 0;color:var(--ink) }
+.thanks { background:#eee8fa }
+.thanks-note { max-width:760px;margin-inline:auto;padding-left:clamp(18px,4vw,48px);border-left:2px solid #a487cb }
+.thanks p { max-width:64ch;margin-top:20px;color:#493956 }
+.thanks .signed { margin-top:28px;font-size:15px }
+@media(max-width:760px){
+  html { scroll-padding-top:76px }
+  header .bar { min-height:64px;flex-direction:row;justify-content:space-between;gap:8px }
+  .menu-toggle {
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;
+    padding-inline:14px;background:#fff;border:1px solid var(--rule);border-radius:999px
+  }
+  .menu-icon { position:relative;width:16px;height:14px }
+  .menu-icon::before,.menu-icon::after { content:"";position:absolute;left:0;top:3px;width:16px;height:1.5px;background:currentColor;transition:transform .25s,top .25s }
+  .menu-icon::after { top:10px }
+  .menu-toggle[aria-expanded="true"] .menu-icon::before { top:7px;transform:rotate(45deg) }
+  .menu-toggle[aria-expanded="true"] .menu-icon::after { top:7px;transform:rotate(-45deg) }
+  #edition-nav {
+    position:absolute;inset:100% 0 auto;width:100%;max-width:none;height:calc(100dvh - 65px);
+    overflow:auto;display:grid;align-content:start;justify-content:stretch;gap:0;padding:22px 6%;
+    background:#4c2c84;color:#fff;visibility:hidden;pointer-events:none;
+    clip-path:circle(0 at calc(100% - 45px) 0);transition:clip-path .42s var(--ease),visibility .42s;
+  }
+  #edition-nav.is-open { visibility:visible;pointer-events:auto;clip-path:circle(160% at calc(100% - 45px) 0) }
+  #edition-nav button { text-align:left;color:#fff;font-size:clamp(25px,8vw,42px);padding:12px 1px;border-bottom:1px solid #a789d7 }
+  #edition-nav button::after { content:none }
+  body.menu-open { overflow:hidden }
+  .recap { grid-template-columns:1fr;gap:12px }
+}
+@media(max-width:370px){
+  .reel-frame { width:min(100%,340px);justify-self:center }
+  .film .wrap { grid-template-columns:minmax(0,1fr) }
+}
+
+
+.faculty { background:#fdfcfe }
+.faculty-roster {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:0 clamp(18px,3vw,46px);
+  padding:0;
+  margin:0;
+  list-style:none;
+  border-bottom:1px solid var(--rule);
+}
+.faculty-card {
+  display:grid;
+  grid-template-columns:46px minmax(0,1fr);
+  align-items:center;
+  gap:14px;
+  padding:18px 0;
+  border-top:1px solid var(--rule);
+}
+.faculty-initials {
+  display:grid;
+  place-items:center;
+  aspect-ratio:1;
+  border:1px solid #ddd0f1;
+  border-radius:50%;
+  background:#f3ebfc;
+  color:#512b86;
+  font-size:14px;
+  font-weight:600;
+}
+.faculty-card h3 { margin:0 0 4px;font-size:clamp(17px,1.45vw,21px) }
+.faculty-card p { color:var(--muted);font-size:14px;line-height:1.35 }
+@media(max-width:880px){
+  .faculty-roster { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media(max-width:550px){
+  .faculty-roster { grid-template-columns:1fr }
+  .faculty-card { padding:14px 0 }
+  .faculty-card h3 { overflow-wrap:anywhere }
+}
+
+@media (max-width: 960px) {
+  .rail .people article,#guests .rail .people article { width:calc((100cqw - 44px) / 3) }
+}
+@media (max-width: 620px) {
+  .rail .people article,#guests .rail .people article { width:calc((100cqw - 26px) / 2);padding-inline:10px }
+  .rail .people h3 { font-size:clamp(16px,4.3vw,19px);overflow-wrap:anywhere }
+  .rail .people p { font-size:14px }
+  .actions { gap:12px 20px }
+  .actions button { white-space:nowrap;min-height:44px }
+}
 </style>
 </head>
 <body id="top">
 <header>
   <div class="wrap bar">
-    <a class="brand" href="../index.html" aria-label="Asperanza home"><span class="mark"><img src="https://ik.imagekit.io/asperanza/Home/IMG_5534.PNG" width="1080" height="1380" alt=""></span>Asperanza</a>
-    <nav aria-label="Edition sections"><a href="#gallery">Gallery</a><a href="#makers">Entrepreneurs</a><a href="#guests">Guests</a><a href="#reel">Reel</a></nav>
+    <div class="brand"><span class="mark"><img src="https://ik.imagekit.io/asperanza/Home/IMG_5534.PNG" width="1080" height="1380" alt=""></span>Asperanza</div>
+    <button class="menu-toggle" type="button" aria-controls="edition-nav" aria-expanded="false"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></button>
+    <nav id="edition-nav" aria-label="Edition sections"><button type="button" data-section="gallery">Gallery</button><button type="button" data-section="makers">Entrepreneurs</button><button type="button" data-section="guests">Guests</button><button type="button" data-section="reel">Reel</button><button type="button" data-section="faculty">Faculty</button></nav>
   </div>
 </header>
 <main>
@@ -213,12 +332,12 @@ dialog img {object-fit:contain;max-height:70dvh;touch-action:pan-y pinch-zoom}
         <h1>Asperanza <em>Edition 05</em></h1>
         <p>Entrepreneurs with disabilities brought their work to MES Mampad College for a day of direct sales, with students helping at each stall.</p>
         <div class="actions">
-          <a href="#gallery" class="pill">View gallery <span aria-hidden="true">↓</span></a>
-          <a class="watch" href="#reel">Watch Reel</a>
+          <button type="button" data-section="gallery" class="pill">View gallery <span aria-hidden="true">↓</span></button>
+          <button type="button" class="watch" data-section="reel">Watch Reel</button>
         </div>
       </div>
       <figure>
-        <a class="shot" href="https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?updatedAt=1797152411366&amp;tr=orig-true" aria-label="Enlarge photo. Visitors walk past a row of covered expo stalls on a red-carpeted campus path."><img src="https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?updatedAt=1797152411366&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 760px) 94vw, 54vw" width="7920" height="5280" alt="Visitors walk past a row of covered expo stalls on a red-carpeted campus path." fetchpriority="high" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></a>
+        <div class="shot"><img src="https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?updatedAt=1797152411366&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6441.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 760px) 94vw, 54vw" width="7920" height="5280" alt="Visitors walk past a row of covered expo stalls on a red-carpeted campus path." fetchpriority="high" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></div>
         <figcaption>
           <strong aria-live="polite">Along the market walkway</strong>
           <span>1 / 7</span>
@@ -231,31 +350,35 @@ dialog img {object-fit:contain;max-height:70dvh;touch-action:pan-y pinch-zoom}
   <section class="wrap section" id="gallery">
     <div class="heading">
       <h2>From the stage<br>to the <em>stalls</em></h2>
-      <p>After the opening ceremony, visitors followed the red carpet along a row of stalls. Between the jars of pickles and the hand-carved ornaments, student volunteers helped makers display their work and serve customers.</p>
+      <p>The day began in the auditorium, where guests joined the college in recognising the entrepreneurs. Outside, the red carpet led visitors past stalls displaying jars of pickles, packaged snacks and hand-carved ornaments.</p>
+    </div>
+    <div class="recap">
+      <p>Students helped arrange displays, welcome visitors and serve customers throughout the day. The stalls gave makers time to talk about their products, answer questions and sell directly to the campus community.</p>
+      <p>The photographs follow the day from the opening remarks to the small exchanges that made the marketplace feel personal.</p>
     </div>
     <div class="album">
       <figure>
-        <a class="shot" href="https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?updatedAt=1797152411330&amp;tr=orig-true" aria-label="Enlarge photo. A speaker addresses the expo from the college lectern while guests sit onstage."><img src="https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?updatedAt=1797152411330&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="A speaker addresses the expo from the college lectern while guests sit onstage." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></a>
+        <div class="shot"><img src="https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?updatedAt=1797152411330&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6444.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="A speaker addresses the expo from the college lectern while guests sit onstage." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></div>
         <figcaption>Opening remarks</figcaption>
       </figure>
       <figure>
-        <a class="shot" href="https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?updatedAt=1797152410149&amp;tr=orig-true" aria-label="Enlarge photo. Attendees pose together onstage in front of the expo banner."><img src="https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?updatedAt=1797152410149&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="Attendees pose together onstage in front of the expo banner." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></a>
+        <div class="shot"><img src="https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?updatedAt=1797152410149&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6445.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="Attendees pose together onstage in front of the expo banner." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></div>
         <figcaption>The fifth edition on stage</figcaption>
       </figure>
       <figure>
-        <a class="shot" href="https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?updatedAt=1797152411215&amp;tr=orig-true" aria-label="Enlarge photo. A group poses behind tables lined with packaged foods and snacks."><img src="https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?updatedAt=1797152411215&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="A group poses behind tables lined with packaged foods and snacks." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></a>
+        <div class="shot"><img src="https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?updatedAt=1797152411215&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="A group poses behind tables lined with packaged foods and snacks." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></div>
         <figcaption>At the snack stall</figcaption>
       </figure>
       <figure>
-        <a class="shot" href="https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?updatedAt=1797152410997&amp;tr=orig-true" aria-label="Enlarge photo. A visitor receives an item across a table with large jars of pickled food."><img src="https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?updatedAt=1797152410997&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="A visitor receives an item across a table with large jars of pickled food." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></a>
+        <div class="shot"><img src="https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?updatedAt=1797152410997&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6442.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="A visitor receives an item across a table with large jars of pickled food." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></div>
         <figcaption>A taste of the pickles</figcaption>
       </figure>
       <figure>
-        <a class="shot" href="https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?updatedAt=1797152410162&amp;tr=orig-true" aria-label="Enlarge photo. Five people stand beside a table displaying carved ornaments and other crafts."><img src="https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?updatedAt=1797152410162&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="Five people stand beside a table displaying carved ornaments and other crafts." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></a>
+        <div class="shot"><img src="https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?updatedAt=1797152410162&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6446.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="Five people stand beside a table displaying carved ornaments and other crafts." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></div>
         <figcaption>Handcrafted ornaments</figcaption>
       </figure>
       <figure>
-        <a class="shot" href="https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?updatedAt=1797152411000&amp;tr=orig-true" aria-label="Enlarge photo. Two people sit with a child as one helps the child take a drink."><img src="https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?updatedAt=1797152411000&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="Two people sit with a child as one helps the child take a drink." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></a>
+        <div class="shot"><img src="https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?updatedAt=1797152411000&amp;tr=orig-true" srcset="https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?tr=w-640,q-85 640w, https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?tr=w-1080,q-85 1080w, https://ik.imagekit.io/asperanza/Home/IMG_6443.WEBP?tr=w-1600,q-85 1600w" sizes="(max-width: 600px) 92vw, 55vw" width="7920" height="5280" alt="Two people sit with a child as one helps the child take a drink." loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"></div>
         <figcaption>A break between stalls</figcaption>
       </figure>
     </div>
@@ -264,21 +387,36 @@ dialog img {object-fit:contain;max-height:70dvh;touch-action:pan-y pinch-zoom}
     <div class="wrap">
       <div class="heading">
         <h2>Meet the <em>entrepreneurs</em></h2>
-        <p>Each maker kept the proceeds from their sales. Open a profile to find out what they sell and get in touch.</p>
+        <p>Each maker kept the proceeds from their sales. Meet five of the people who brought their work to campus.</p>
       </div>
-      <div class="people">
-<a href="../entrepreneurs/index.html#sunilkumar"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6473.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6473.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6473.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>P. K. Sunilkumar ↗</h3></a>
-<a href="../entrepreneurs/index.html#ayishabi"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6474.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6474.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6474.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Ayishabi K.K. ↗</h3><p>Plants</p></a>
-<a href="../entrepreneurs/index.html#siddique"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6476.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6476.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6476.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Siddique Ali C. ↗</h3><p>Sweets</p></a>
-<a href="../entrepreneurs/index.html#shamla"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6477.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6477.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6477.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Shamla P. Thanghal ↗</h3><p>Books</p></a>
-<a href="../entrepreneurs/index.html#kadheeja"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6478.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6478.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6478.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Kadheeja K. ↗</h3><p>Payasam</p></a>
+      <div class="rail" data-rail>
+      <div class="rail-controls">
+        <button type="button" data-pause aria-label="Pause Entrepreneur portraits">Pause</button>
+        <button type="button" data-step="-1" aria-label="Previous Entrepreneur portraits">←</button>
+        <button type="button" data-step="1" aria-label="Next Entrepreneur portraits">→</button>
       </div>
-      <a class="text-link" href="../entrepreneurs/index.html">Browse all profiles ↗</a>
+      <div class="rail-window" tabindex="0" aria-label="Entrepreneur portraits, scroll horizontally">
+        <div class="people">
+<article><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6473.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6473.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6473.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>P. K. Sunilkumar</h3></article>
+<article><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6474.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6474.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6474.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Ayishabi K.K.</h3><p>Plants</p></article>
+<article><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6476.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6476.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6476.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Siddique Ali C.</h3><p>Sweets</p></article>
+<article><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6477.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6477.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6477.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Shamla P. Thanghal</h3><p>Books</p></article>
+<article><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6478.WEBP" srcset="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6478.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6478.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 20vw" width="1262" height="1577" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Kadheeja K.</h3><p>Payasam</p></article>
+      </div>
+      </div>
+    </div>
     </div>
   </section>
   <section class="section wrap" id="guests">
     <div class="heading"><h2>Edition <em>guests</em></h2></div>
-    <div class="people">
+    <div class="rail" data-rail>
+      <div class="rail-controls">
+        <button type="button" data-pause aria-label="Pause Guest portraits">Pause</button>
+        <button type="button" data-step="-1" aria-label="Previous Guest portraits">←</button>
+        <button type="button" data-step="1" aria-label="Next Guest portraits">→</button>
+      </div>
+      <div class="rail-window" tabindex="0" aria-label="Guest portraits, scroll horizontally">
+        <div class="people">
 <article><img src="https://ik.imagekit.io/asperanza/2026/guest/IMG_6411.WEBP" srcset="https://ik.imagekit.io/asperanza/2026/guest/IMG_6411.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/2026/guest/IMG_6411.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 18vw" width="2500" height="2500" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Dr. Roshan Bijlee K N</h3><p>Director, CRC Kozhikode</p></article>
 <article><img src="https://ik.imagekit.io/asperanza/2026/guest/IMG_6410.WEBP" srcset="https://ik.imagekit.io/asperanza/2026/guest/IMG_6410.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/2026/guest/IMG_6410.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 18vw" width="2500" height="2500" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Rahman Mundodan</h3><p>Marathon finisher and national swimmer</p></article>
 <article><img src="https://ik.imagekit.io/asperanza/2026/guest/IMG_6408.WEBP" srcset="https://ik.imagekit.io/asperanza/2026/guest/IMG_6408.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/2026/guest/IMG_6408.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 18vw" width="2500" height="2500" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>A Abdul Latheef</h3><p>Manager, District Industries Centre, Malappuram</p></article>
@@ -286,134 +424,292 @@ dialog img {object-fit:contain;max-height:70dvh;touch-action:pan-y pinch-zoom}
 <article><img src="https://ik.imagekit.io/asperanza/2026/guest/IMG_6407.WEBP" srcset="https://ik.imagekit.io/asperanza/2026/guest/IMG_6407.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/2026/guest/IMG_6407.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 18vw" width="2500" height="2500" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Salam M</h3><p>Branch Manager, SBI Nilambur Town Branch</p></article>
 <article><img src="https://ik.imagekit.io/asperanza/2026/guest/IMG_6419.WEBP" srcset="https://ik.imagekit.io/asperanza/2026/guest/IMG_6419.WEBP?tr=w-320,q-85 320w, https://ik.imagekit.io/asperanza/2026/guest/IMG_6419.WEBP?tr=w-640,q-85 640w" sizes="(max-width: 640px) 44vw, 18vw" width="2500" height="2500" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute(&apos;srcset&apos;)"><h3>Dr. Gopiraj P V</h3><p>Rehabilitation Officer, CRC Kozhikode</p></article>
     </div>
-    <details>
-      <summary>Commerce Department faculty</summary>
-      <div class="roster">
-<article class="faculty-card"><strong>Dr. Alikutty T P</strong><small>Principal &amp; Associate Professor</small></article>
-<article class="faculty-card"><strong>Dr. Shahanas Beegam P P</strong><small>Head of Department · Associate Professor</small></article>
-<article class="faculty-card"><strong>Dr. Abdhurahman M</strong><small>Associate Professor</small></article>
-<article class="faculty-card"><strong>Dr. Sulfi P</strong><small>Assistant Professor</small></article>
-<article class="faculty-card"><strong>Mr. Munivar Fayarus M A</strong><small>Assistant Professor</small></article>
-<article class="faculty-card"><strong>Dr. Sirajudheen K C</strong><small>Assistant Professor</small></article>
-<article class="faculty-card"><strong>Dr. Mohammed Naseer C T</strong><small>Assistant Professor</small></article>
-<article class="faculty-card"><strong>Mr. Najumudheen K P</strong><small>Assistant Professor</small></article>
-<article class="faculty-card"><strong>Mr. Jahfar A</strong><small>Assistant Professor</small></article>
-<article class="faculty-card"><strong>Ms. Noora Farsana V K</strong><small>Assistant Professor</small></article>
-<article class="faculty-card"><strong>Ms. Najimuneesa V K</strong><small>Guest Faculty</small></article>
-<article class="faculty-card"><strong>Ms. O. Nihala</strong><small>Guest Faculty</small></article>
       </div>
-    </details>
+    </div>
+
   </section>
   <section class="section film" id="reel">
     <div class="wrap">
       <div>
         <h2>Asperanza<br><em>in motion</em></h2>
         <p>Watch the Reel shared by Asperanza and MES Mampad College.</p>
-        <a class="text-link" href="https://www.instagram.com/share/BAZ0oZhhXe" target="_blank" rel="noopener">Open on Instagram ↗</a>
       </div>
-      <iframe src="https://www.instagram.com/reel/DgHPd5iyKxo/embed/" title="Asperanza and MES Mampad College on Instagram" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <div class="reel-frame">
+        <button class="reel-cover" type="button" aria-label="Load the Instagram Reel">
+          <img src="https://ik.imagekit.io/asperanza/Home/IMG_6440.WEBP?tr=w-840,q-85" width="7920" height="5280" alt="" loading="lazy">
+          <span class="reel-play" aria-hidden="true">▶</span>
+          <span class="reel-label">Play the edition Reel</span>
+        </button>
+        <div class="reel-player" hidden>
+          <iframe data-src="https://www.instagram.com/reel/DgHPd5iyKxo/embed/" title="Asperanza Edition 05 on Instagram" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+          <button type="button" class="reel-reset">Close Reel</button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section faculty" id="faculty" aria-labelledby="faculty-title">
+    <div class="wrap">
+      <div class="heading">
+        <h2 id="faculty-title">Commerce <em>faculty</em></h2>
+        <p>Meet the Department of Commerce at MES Mampad College, the team behind Asperanza.</p>
+      </div>
+      <ul class="faculty-roster" role="list">
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">AT</span>
+          <div><h3>Dr. Alikutty T P</h3><p>Principal &amp; Associate Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">SB</span>
+          <div><h3>Dr. Shahanas Beegam P P</h3><p>Head of Department · Associate Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">AM</span>
+          <div><h3>Dr. Abdhurahman M</h3><p>Associate Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">SP</span>
+          <div><h3>Dr. Sulfi P</h3><p>Assistant Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">MF</span>
+          <div><h3>Mr. Munivar Fayarus M A</h3><p>Assistant Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">SK</span>
+          <div><h3>Dr. Sirajudheen K C</h3><p>Assistant Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">MN</span>
+          <div><h3>Dr. Mohammed Naseer C T</h3><p>Assistant Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">NK</span>
+          <div><h3>Mr. Najumudheen K P</h3><p>Assistant Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">JA</span>
+          <div><h3>Mr. Jahfar A</h3><p>Assistant Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">NF</span>
+          <div><h3>Ms. Noora Farsana V K</h3><p>Assistant Professor</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">NV</span>
+          <div><h3>Ms. Najimuneesa V K</h3><p>Guest Faculty</p></div>
+        </li>
+        <li class="faculty-card">
+          <span class="faculty-initials" aria-hidden="true">ON</span>
+          <div><h3>Ms. O. Nihala</h3><p>Guest Faculty</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="section thanks" id="thanks">
+    <div class="wrap">
+      <div class="thanks-note">
+        <h2>Thank you for <em>making it happen.</em></h2>
+        <p>To the entrepreneurs who shared their work with us, thank you for making the marketplace possible. To our guests, student volunteers, faculty, staff and everyone who visited a stall, thank you for giving your time and attention to the people behind the products.</p>
+        <p>We’re grateful to everyone who helped prepare the campus, welcomed visitors and supported the makers throughout the day. You made the fifth edition of Asperanza a day we’ll remember.</p>
+        <p class="signed"><strong>Department of Commerce</strong><br>MES Mampad College</p>
+      </div>
     </div>
   </section>
 </main>
-<footer><div class="wrap"><a href="../index.html#editions">← All editions</a><span>Commerce Department · MES Mampad College</span><a href="#top">Back to top ↑</a></div></footer>
-<dialog aria-label="Edition photo viewer">
-  <img alt="">
-  <div class="controls">
-    <button aria-label="Previous photo">←</button>
-    <output aria-live="polite"></output>
-    <button aria-label="Next photo">→</button>
-    <button aria-label="Close gallery" autofocus>×</button>
-  </div>
-</dialog>
+<footer><div class="wrap"><span>Commerce Department · MES Mampad College</span><button type="button" class="back-top" data-section="top">Back to top ↑</button></div></footer>
 <script>
-  const shots = [...document.querySelectorAll('.shot')];
-  const highlight = shots[0];
-  const coverImage = highlight.querySelector('img');
-  const slides = shots.map(link => ({
-    url: link.href,
-    thumbnail: link.querySelector('img').srcset,
-    alt: link.querySelector('img').alt,
-    caption: link.parentElement.querySelector('figcaption').firstElementChild?.textContent
-      || link.parentElement.querySelector('figcaption').textContent
-  }));
-  const counter = document.querySelector('.cover figcaption span');
-  const title = document.querySelector('.cover figcaption strong');
-  const [back, forward] = document.querySelectorAll('.cover button');
-  let featured = 0;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 760px)');
+const nav = document.querySelector('#edition-nav');
+const menu = document.querySelector('.menu-toggle');
+const tabs = [...nav.querySelectorAll('[data-section]')];
+const sections = tabs.map(tab => document.getElementById(tab.dataset.section));
 
-  function changeHighlight(delta) {
-    featured = (featured + delta + slides.length) % slides.length;
-    const slide = slides[featured];
-    highlight.href = slide.url;
-    highlight.setAttribute('aria-label', 'Enlarge photo. ' + slide.alt);
-    coverImage.alt = slide.alt;
-    coverImage.srcset = slide.thumbnail;
-    coverImage.src = slide.url;
-    title.textContent = slide.caption;
-    counter.textContent = (featured + 1) + ' / ' + slides.length;
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      coverImage.animate([{opacity: .5}, {opacity: 1}], {duration: 280});
+function setMenu(open) {
+  nav.classList.toggle('is-open', open);
+  document.body.classList.toggle('menu-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.querySelector('.menu-label').textContent = open ? 'Close' : 'Menu';
+}
+menu.onclick = () => setMenu(menu.getAttribute('aria-expanded') === 'false');
+mobile.addEventListener('change', () => setMenu(false));
+addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('is-open')) {
+    setMenu(false);
+    menu.focus();
+  }
+});
+for (const button of document.querySelectorAll('[data-section]')) {
+  button.onclick = () => {
+    setMenu(false);
+    const target = document.getElementById(button.dataset.section);
+    const heading = target.querySelector('h2') || target;
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    if (target === document.body) scrollTo({top:0});
+    else target.scrollIntoView({block:'start'});
+  };
+}
+function updateTabs() {
+  const active = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .36).pop();
+  tabs.forEach((tab,index) => {
+    if (sections[index] === active) tab.setAttribute('aria-current','location');
+    else tab.removeAttribute('aria-current');
+  });
+}
+addEventListener('scroll',updateTabs,{passive:true});
+updateTabs();
+
+const highlight = document.querySelector('.cover img');
+const slides = [...document.querySelectorAll('.shot img')].map(image => ({
+  src: image.src,
+  srcset: image.srcset,
+  alt: image.alt,
+  caption: image.closest('figure').querySelector('figcaption').firstElementChild?.textContent
+    || image.closest('figure').querySelector('figcaption').textContent
+}));
+const [previous, next] = document.querySelectorAll('.cover figcaption button');
+let featured = 0;
+function changeHighlight(delta) {
+  featured = (featured + delta + slides.length) % slides.length;
+  const slide = slides[featured];
+  highlight.alt = slide.alt;
+  highlight.srcset = slide.srcset;
+  highlight.src = slide.src;
+  document.querySelector('.cover figcaption strong').textContent = slide.caption;
+  document.querySelector('.cover figcaption span').textContent = (featured + 1) + ' / ' + slides.length;
+  if (!motion.matches) highlight.animate([{opacity:.5},{opacity:1}],{duration:280});
+}
+previous.onclick = () => changeHighlight(-1);
+next.onclick = () => changeHighlight(1);
+
+for (const rail of document.querySelectorAll('[data-rail]')) {
+  const viewport = rail.querySelector('.rail-window');
+  const track = viewport.firstElementChild;
+  const originals = [...track.children];
+  const pause = rail.querySelector('[data-pause]');
+  const label = pause.getAttribute('aria-label').replace(/^Pause /,'');
+  let clones = [];
+  let paused = false;
+  let visible = false;
+  let drag;
+  let lastAction = 0;
+  let lastFrame = 0;
+  let fraction = 0;
+  let frame = 0;
+  const postpone = () => { lastAction = performance.now(); };
+  const cycleWidth = () => clones.length ? clones[0].offsetLeft - originals[0].offsetLeft : 0;
+
+  function animate(time) {
+    frame = 0;
+    const elapsed = lastFrame ? Math.min(time-lastFrame,40) : 0;
+    lastFrame = time;
+    if (time-lastAction>3200 && !drag && !viewport.matches(':hover,:focus-within')) {
+      const cycle = cycleWidth();
+      fraction += elapsed * .036;
+      const distance = Math.floor(fraction);
+      fraction -= distance;
+      if (distance && cycle) viewport.scrollLeft = (viewport.scrollLeft + distance) % cycle;
+    }
+    schedule();
+  }
+  function schedule() {
+    if (visible && !paused && !motion.matches && !document.hidden) {
+      if (!frame) frame = requestAnimationFrame(animate);
+    } else {
+      cancelAnimationFrame(frame);
+      frame = lastFrame = 0;
     }
   }
-  back.onclick = () => changeHighlight(-1);
-  forward.onclick = () => changeHighlight(1);
-
-  const tabs = [...document.querySelectorAll('nav a')];
-  const sections = tabs.map(tab => document.querySelector(tab.hash));
-  function updateTabs() {
-    const active = sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .36).pop();
-    tabs.forEach((tab, index) => {
-      if (sections[index] === active) tab.setAttribute('aria-current', 'location');
-      else tab.removeAttribute('aria-current');
-    });
+  function syncCopies() {
+    clones.forEach(clone => clone.remove());
+    clones = [];
+    if (!motion.matches) {
+      for (let round=0;round<2;round++) for (const original of originals) {
+        const clone = original.cloneNode(true);
+        clone.setAttribute('aria-hidden','true');
+        track.append(clone);
+        clones.push(clone);
+      }
+    }
+    pause.hidden = motion.matches;
+    schedule();
   }
-  addEventListener('scroll', updateTabs, {passive: true});
-  addEventListener('resize', updateTabs);
-  updateTabs();
-
-  const viewer = document.querySelector('dialog');
-  const photo = viewer.querySelector('img');
-  const [previous, next, dismiss] = viewer.querySelectorAll('button');
-  let current = 0;
-
-  function show(index) {
-    current = (index + shots.length) % shots.length;
-    const source = slides[current];
-    photo.alt = source.alt;
-    photo.onerror = () => {
-      photo.onerror = null;
-      photo.src = source.url;
+  pause.onclick = () => {
+    paused = !paused;
+    pause.textContent = paused ? 'Resume' : 'Pause';
+    pause.setAttribute('aria-label',(paused ? 'Resume ' : 'Pause ') + label);
+    schedule();
+  };
+  rail.querySelectorAll('[data-step]').forEach(button => {
+    button.onclick = () => {
+      postpone();
+      const direction = Number(button.dataset.step);
+      const distance = originals[1].offsetLeft - originals[0].offsetLeft;
+      const cycle = cycleWidth();
+      if (cycle && viewport.scrollLeft >= cycle) viewport.scrollLeft %= cycle;
+      if (cycle && direction < 0 && viewport.scrollLeft < distance) viewport.scrollLeft += cycle;
+      viewport.scrollBy({left:direction * distance,behavior:motion.matches ? 'instant' : 'smooth'});
     };
-    photo.src = source.url.split('?')[0] + '?tr=w-1800,q-88';
-    viewer.querySelector('output').textContent = (current + 1) + ' / ' + shots.length;
-  }
+  });
+  viewport.addEventListener('pointerdown', event => {
+    postpone();
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    drag = {x:event.clientX,left:viewport.scrollLeft};
+    viewport.focus({preventScroll:true});
+    viewport.setPointerCapture(event.pointerId);
+    viewport.classList.add('dragging');
+  });
+  viewport.addEventListener('pointermove',event => {
+    if (drag) viewport.scrollLeft = drag.left + drag.x - event.clientX;
+  });
+  viewport.addEventListener('lostpointercapture',() => {
+    drag = null;
+    viewport.classList.remove('dragging');
+    postpone();
+  });
+  viewport.addEventListener('wheel',postpone,{passive:true});
+  viewport.addEventListener('touchmove',postpone,{passive:true});
+  viewport.addEventListener('touchend',postpone,{passive:true});
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    schedule();
+  }).observe(rail);
+  document.addEventListener('visibilitychange',schedule);
+  motion.addEventListener('change',syncCopies);
+  syncCopies();
+}
 
-  shots.forEach((link, index) => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || !viewer.showModal) return;
-    event.preventDefault();
-    show(link === highlight ? featured : index);
-    viewer.showModal();
-  }));
-  previous.onclick = () => show(current - 1);
-  next.onclick = () => show(current + 1);
-  dismiss.onclick = () => viewer.close();
-  viewer.onkeydown = event => {
-    if (event.key === 'ArrowLeft') previous.click();
-    if (event.key === 'ArrowRight') next.click();
-  };
-  viewer.onclick = event => {
-    if (event.target === viewer) viewer.close();
-  };
-  let start;
-  photo.ontouchstart = event => { start = event.touches.length === 1 ? event.touches[0] : null; };
-  photo.ontouchend = event => {
-    if (!start) return;
-    const end = event.changedTouches[0];
-    const dx = end.clientX - start.clientX;
-    const dy = end.clientY - start.clientY;
-    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) show(current - Math.sign(dx));
-    start = null;
-  };
+const reelCover = document.querySelector('.reel-cover');
+const player = document.querySelector('.reel-player');
+const frame = player.querySelector('iframe');
+const reset = player.querySelector('button');
+reelCover.onclick = () => {
+  frame.src = frame.dataset.src;
+  player.hidden = false;
+  reelCover.hidden = true;
+  reset.focus({preventScroll:true});
+};
+reset.onclick = () => {
+  frame.removeAttribute('src');
+  player.hidden = true;
+  reelCover.hidden = false;
+  reelCover.focus({preventScroll:true});
+};
+
+if ('IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      if (!motion.matches) entry.target.animate(
+        [{opacity:.35,transform:'translateY(12px)'},{opacity:1,transform:'none'}],
+        {duration:480,easing:'ease-out'}
+      );
+      reveal.unobserve(entry.target);
+    }
+  },{threshold:.16});
+  document.querySelectorAll('.album figure,.heading,.thanks-note').forEach(element => reveal.observe(element));
+}
+
 </script>
 </body>
 </html>
