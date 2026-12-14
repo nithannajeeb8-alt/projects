@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfafd">
+  <meta name="description" content="Meet the entrepreneurs of Asperanza 2026 at MES Mampad College. Explore their products and get in touch directly.">
+  <title>Entrepreneurs 2026 | Asperanza</title>
+  <link rel="preconnect" href="https://ik.imagekit.io">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;500;600;700&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #fcfafd;
+      --ink: #261637;
+      --muted: #66576f;
+      --violet: #653caa;
+      --deep: #4c2688;
+      --line: #ded1ea;
+      --ease: cubic-bezier(.2, .72, .24, 1);
+      --sans: "Familjen Grotesk", Arial, sans-serif;
+      --serif: "Instrument Serif", Georgia, serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 1rem/1.5 var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    body:has(dialog[open]) { overflow: hidden; }
+    a { color: inherit; }
+    button { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    :focus-visible { outline: 2px solid var(--deep); outline-offset: 5px; }
+
+    .wrap { width: min(1200px, calc(100% - clamp(32px, 8vw, 112px))); margin-inline: auto; }
+    .site-header { background: var(--paper); border-bottom: 1px solid var(--line); }
+    .masthead, .site-footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .masthead { min-height: 76px; }
+    .brand { display: inline-flex; align-items: center; gap: .65rem; }
+    .brand-mark {
+      display: grid;
+      grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+      place-items: center;
+      flex: none;
+      width: 44px;
+      aspect-ratio: 1;
+      overflow: hidden;
+      border-radius: 50%;
+      background: #261637;
+    }
+    .brand-mark img {
+      grid-area: 1 / 1;
+      width: 150%;
+      max-width: none;
+      height: auto;
+      transform: translateY(-1%);
+    }
+    .wordmark { font-size: 1.28rem; font-weight: 700; letter-spacing: -.05em; }
+
+    body {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+    .brand { text-decoration: none; }
+    .search {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 40px;
+      background: #fff;
+      transition: background .25s, border-color .25s;
+    }
+    .search:focus-within { background: #fff; border-color: var(--violet); }
+    .lens { position: relative; width: 14px; height: 14px; border: 1.6px solid; border-radius: 50%; }
+    .lens::after {
+      content: "";
+      position: absolute;
+      width: 7px;
+      height: 1.6px;
+      background: currentColor;
+      bottom: -3px;
+      right: -5px;
+      transform: rotate(45deg);
+    }
+    .search input {
+      width: 188px;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      color-scheme: light;
+    }
+    .search input::placeholder { color: var(--muted); }
+    main { flex: 1; display: grid; }
+    .showcase {
+      position: relative;
+      display: grid;
+      align-content: center;
+      isolation: isolate;
+      overflow: clip;
+      background: linear-gradient(180deg, #fff, #f6f2fa);
+    }
+    .intro {
+      padding: clamp(40px, 6vh, 86px) 12px clamp(32px, 6vh, 76px);
+      text-align: center;
+      animation: arrive .68s var(--ease) both;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: .85em;
+      margin: 0 0 1rem;
+      color: var(--violet);
+      font-size: .76rem;
+      font-weight: 600;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .sparkle {
+      display: inline-block;
+      width: 13px;
+      aspect-ratio: 1;
+      background: currentColor;
+      clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+    }
+    .intro h1 {
+      margin: 0;
+      font-size: clamp(3rem, 7.1vw, 6.25rem);
+      font-weight: 600;
+      letter-spacing: -.055em;
+      line-height: .91;
+    }
+    .intro h1 em {
+      display: inline-block;
+      padding-inline: 0 .055em;
+      color: var(--violet);
+      font: italic 400 1.12em/.89 var(--serif);
+      letter-spacing: -.045em;
+    }
+    .intro .hint { margin: 1.3rem 0 0; color: var(--muted); font-size: clamp(.95rem, 1.65vw, 1.09rem); }
+
+    .portraits {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      align-items: end;
+      gap: clamp(12px, 2.1vw, 28px);
+      margin-block: 0;
+      padding-block: .75rem clamp(50px, 7vw, 94px);
+      padding-inline: 0;
+      list-style: none;
+    }
+    .portraits li { animation: arrive .45s var(--ease) both; animation-delay: calc(var(--order) * .05s); }
+    .portrait-button {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 5px;
+      border: 1px solid var(--line);
+      border-radius: 50% 50% 13px 13px / 29% 29% 13px 13px;
+      background: #fff;
+      box-shadow: 0 6px 20px #31214b0c;
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+    }
+    .photo {
+      position: relative;
+      display: block;
+      overflow: hidden;
+      aspect-ratio: 1262 / 1577;
+      border-radius: 50% 50% 8px 8px / 28% 28% 8px 8px;
+      background: #f7ece4;
+    }
+    .photo img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .55s var(--ease); }
+    .plus {
+      position: absolute;
+      left: 50%;
+      translate: -50% 0;
+      bottom: -15px;
+      display: grid;
+      place-items: center;
+      width: 36px;
+      aspect-ratio: 1;
+      border: 1px solid #fff;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 2px 10px #2d174220;
+      color: var(--deep);
+      transition: color .25s, background .25s, transform .35s var(--ease);
+    }
+    .plus::before, .plus::after { grid-area: 1 / 1; width: 13px; height: 1.5px; background: currentColor; content: ""; }
+    .plus::after { transform: rotate(90deg); }
+    .portrait-button:is(:hover, :focus-visible) {
+      z-index: 1;
+      transform: translateY(-4px);
+      border-color: var(--violet);
+      box-shadow: 0 15px 30px -14px #38205344;
+    }
+    .portrait-button:is(:hover, :focus-visible) img { transform: scale(1.018); }
+    .portrait-button:is(:hover, :focus-visible) .plus { transform: rotate(90deg); background: var(--violet); color: white; }
+    .portrait-button:active { transform: scale(.965); }
+
+
+    .portraits { row-gap: 38px; }
+    .portraits.filtered {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .portraits.filtered li { width: min(210px, 42%); padding: 0; }
+    .portraits:not(:has(li:not([hidden]))) { display: none; }
+    .empty { text-align: center; padding-bottom: 72px; }
+    .empty button { background: none; color: var(--violet); border: 0; text-decoration: underline; cursor: pointer; }
+    .site-footer .wrap { min-height: 72px; border-top: 1px solid var(--line); }
+    .site-footer p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .back-top { white-space: nowrap; text-decoration: none; color: var(--violet); font-size: .9rem; }
+    .back-top:hover { text-decoration: underline; }
+    .browse { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+    .browse button {
+      border: 1px solid #cbbadd;
+      border-radius: 50%;
+      cursor: pointer;
+      color: var(--deep);
+      background: transparent;
+      width: 44px;
+      height: 44px;
+      font-size: 1.3rem;
+      transition: background .2s, transform .2s;
+    }
+    .browse button:hover { background: #eaddfa; }
+    .browse button:active { transform: scale(.9); }
+    .browse output { font-variant-numeric: tabular-nums; }
+    .profile-art { touch-action: pan-y pinch-zoom; grid-template-columns: minmax(0, 1fr); }
+    .profile > .photo { box-shadow: 0 14px 40px #1c0d3540; }
+    .profile {
+      width: min(820px, calc(100% - 32px));
+      max-height: calc(100dvh - 32px);
+      padding: 0;
+      overflow: auto;
+      overscroll-behavior: contain;
+      border: 1px solid var(--line);
+      border-radius: 25px;
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 30px 95px rgb(31 13 53 / 28%);
+    }
+    .profile::backdrop { background: #241536a6; opacity: 0; transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete; }
+    .profile[open]::backdrop { opacity: 1; }
+    @starting-style { .profile[open]::backdrop { opacity: 0; } }
+    .profile-layout { display: grid; grid-template-columns: .86fr 1fr; min-height: 420px; }
+    .profile-art {
+      position: relative;
+      display: grid;
+      place-items: center;
+      padding: clamp(24px, 4vw, 52px);
+      overflow: hidden;
+      background: #f0eaf7;
+      isolation: isolate;
+    }
+    .profile-art .photo {
+      width: min(100%, 270px);
+      border: 5px solid #f9f2ff;
+      border-radius: 50% 50% 13px 13px / 28% 28% 13px 13px;
+      box-shadow: 0 10px 26px -12px #46296748;
+    }
+    .profile-copy { align-self: center; padding: 4.15rem clamp(25px, 5vw, 62px) 2.85rem; }
+    .profile-copy { min-width: 0; overflow-wrap: anywhere; }
+    .profile-copy h2 { margin: 0; font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 600; line-height: .99; letter-spacing: -.062em; }
+    .profile-location { margin: .65rem 0 0; color: var(--muted); }
+    .profile-product { margin: 1.4rem 0 1.3rem; border-top: 1px solid var(--line); padding-top: 1.05rem; }
+    .profile-product dt { margin-bottom: .28rem; color: var(--deep); font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+    .profile-product dd { margin: 0; font-size: 1.27rem; font-weight: 600; }
+    .contact {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.15rem;
+      min-height: 46px;
+      padding: .6rem 1.2rem;
+      border-radius: 999px;
+      background: var(--deep);
+      color: white;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform .25s var(--ease), background .25s, box-shadow .25s;
+    }
+    .contact:hover { transform: translateY(-2px); background: var(--violet); box-shadow: 0 7px 17px #5733993d; }
+    .contact:active { transform: scale(.96); }
+    .contact[hidden], .profile-location[hidden] { display: none; }
+    .contact-note { min-height: 1.35em; margin: .65rem 0 0; color: var(--muted); font-size: .85rem; }
+    .contact-note.is-active { animation: arrive .3s var(--ease) both; }
+    .close {
+      position: absolute;
+      z-index: 2;
+      top: 13px;
+      right: 13px;
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1.55rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: color .2s, background .2s, transform .3s var(--ease);
+    }
+    .close:hover { color: white; background: var(--deep); transform: rotate(10deg); }
+    .script-note { margin: 0 auto 1rem; text-align: center; color: var(--muted); }
+
+    @keyframes arrive { from { opacity: 0; transform: translateY(13px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 760px) {
+      .intro h1 em { display: block; }
+      .intro .hint { margin-top: 1rem; }
+      .portraits { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 550px; }
+      .portraits li { grid-column: span 2; }
+      .portraits li:nth-child(4) { grid-column: 2 / span 2; }
+    }
+
+    @media (max-width: 540px) {
+      .masthead { min-height: 65px; }
+      .brand-mark { width: 42px; }
+      .wordmark { font-size: 1.13rem; }
+      .search { gap: 9px; padding-inline: 11px; }
+      .search input { width: 115px; }
+      .brand { gap: 4px; }
+      .portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; }
+      .portraits li:nth-child(n) { grid-column: auto; }
+      .portraits li:last-child { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
+      .portraits.filtered li:last-child { width: 42%; }
+      .intro h1 { font-size: 12vw; }
+      .intro .hint { max-width: 28ch; margin-inline: auto; }
+      .site-footer p, .back-top { font-size: .8rem; }
+      .portrait-button { padding: 3px; border-radius: 50% 50% 10px 10px / 29% 29% 10px 10px; }
+      .plus { bottom: -13px; width: 33px; }
+      .plus::before, .plus::after { width: 10px; }
+      .profile-layout { grid-template-columns: 1fr; min-height: 0; }
+      .profile-art { padding: 23px 30px; }
+      .profile-art .photo { width: min(50%, 180px, 25dvh); }
+      .profile-copy { padding: 1.4rem 1.4rem 1.25rem; }
+      .profile-copy h2 { padding-right: .25rem; }
+      .profile-product { margin-top: .95rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+    }
+    @media (max-width: 365px) {
+      .search input { width: 88px; }
+      .search input::placeholder { font-size: .8rem; }
+      .masthead { gap: 5px; }
+    }
+  </style>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="../aps.html#entrepreneurs" aria-label="Asperanza home">
+        <span class="brand-mark"><img src="https://ik.imagekit.io/asperanza/Home/IMG_5534.PNG" alt="" width="1080" height="1380"></span>
+        <span class="wordmark">Asperanza</span>
+      </a>
+      <label class="search">
+        <span class="lens" aria-hidden="true"></span>
+        <input type="search" placeholder="Search profiles" aria-label="Search by name, product or place" id="search">
+      </label>
+    </div>
+  </header>
+
+  <main>
+    <section class="showcase" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow"><span class="sparkle" aria-hidden="true"></span> Asperanza 2026</p>
+        <h1 id="page-title">Meet our <em>entrepreneurs</em></h1>
+        <p class="hint">Select a portrait to see products and contact details.</p>
+      </div>
+
+      <ul class="portraits wrap" id="profiles" aria-label="Entrepreneur portraits">
+        <li style="--order: 0">
+          <button class="portrait-button" type="button" data-profile="sunilkumar" aria-label="View P. K. Sunilkumar’s profile" aria-haspopup="dialog">
+            <span class="photo"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6473.WEBP" alt="" width="1262" height="1577" decoding="async"></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li style="--order: 1">
+          <button class="portrait-button" type="button" data-profile="ayishabi" aria-label="View Ayishabi K.K.’s profile" aria-haspopup="dialog">
+            <span class="photo"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6474.WEBP" alt="" width="1262" height="1577" decoding="async"></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li style="--order: 2">
+          <button class="portrait-button" type="button" data-profile="siddique" aria-label="View Siddique Ali C.’s profile" aria-haspopup="dialog">
+            <span class="photo"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6476.WEBP" alt="" width="1262" height="1577" decoding="async"></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li style="--order: 3">
+          <button class="portrait-button" type="button" data-profile="shamla" aria-label="View Shamla P. Thanghal’s profile" aria-haspopup="dialog">
+            <span class="photo"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6477.WEBP" alt="" width="1262" height="1577" decoding="async"></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+        </li>
+        <li style="--order: 4">
+          <button class="portrait-button" type="button" data-profile="kadheeja" aria-label="View Kadheeja K.’s profile" aria-haspopup="dialog">
+            <span class="photo"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6478.WEBP" alt="" width="1262" height="1577" decoding="async"></span>
+            <span class="plus" aria-hidden="true"></span>
+          </button>
+        </li>
+      </ul>
+      <p class="empty" hidden>No matching profiles. <button type="button">Show everyone</button></p>
+      <noscript><p class="script-note">Enable JavaScript to open entrepreneur profiles.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Commerce Department · MES Mampad College</p>
+      <a class="back-top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <dialog class="profile" id="profile" aria-labelledby="profile-name">
+    <form method="dialog">
+      <button class="close" type="submit" aria-label="Close profile" autofocus>×</button>
+    </form>
+    <div class="profile-layout">
+      <div class="profile-art">
+        <span class="photo"><img id="profile-photo" alt="" width="1262" height="1577"></span>
+      </div>
+      <div class="profile-copy">
+        <p class="eyebrow"><span class="sparkle" aria-hidden="true"></span> Asperanza 2026</p>
+        <h2 aria-live="polite" id="profile-name"></h2>
+        <p class="profile-location" id="profile-location"></p>
+        <dl class="profile-product">
+          <dt>What they sell</dt>
+          <dd id="profile-product"></dd>
+        </dl>
+        <a class="contact" id="profile-contact" hidden>Contact <span aria-hidden="true">↗</span></a>
+        <p class="contact-note" id="contact-note" role="status"></p>
+        <nav class="browse" aria-label="Browse profiles">
+          <button type="button" aria-label="Previous entrepreneur" id="previous">←</button>
+          <output id="position"></output>
+          <button type="button" aria-label="Next entrepreneur" id="next">→</button>
+        </nav>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+    const profiles = {
+      sunilkumar: { name: 'P. K. Sunilkumar', location: '', product: '', phone: '' },
+      ayishabi: { name: 'Ayishabi K.K.', location: 'Melatoor', product: 'Plants', phone: '+917994563264' },
+      siddique: { name: 'Siddique Ali C.', location: 'Chokkad', product: 'Sweets', phone: '+919846937415' },
+      shamla: { name: 'Shamla P. Thanghal', location: 'Nilambur', product: 'Books', phone: '+916282944277' },
+      kadheeja: { name: 'Kadheeja K.', location: 'Pullippadam', product: 'Payasam', phone: '+917593990912' }
+    };
+
+    const dialog = document.querySelector('#profile');
+    const profileName = document.querySelector('#profile-name');
+    const profilePhoto = document.querySelector('#profile-photo');
+    const profileLocation = document.querySelector('#profile-location');
+    const profileProduct = document.querySelector('#profile-product');
+    const profileContact = document.querySelector('#profile-contact');
+    const contactNote = document.querySelector('#contact-note');
+    let contactTimer;
+    let startedOnBackdrop = false;
+
+    const portraits = [...document.querySelectorAll('.portrait-button')];
+    const gallery = document.querySelector('#profiles');
+    const search = document.querySelector('#search');
+    const empty = document.querySelector('.empty');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const navigation = dialog.querySelector('.browse');
+    let matches = portraits;
+    let current;
+
+    function filterGallery() {
+      const query = search.value.trim().toLowerCase().replaceAll('.', '');
+      matches = portraits.filter(portrait => {
+        const {name, product, location} = profiles[portrait.dataset.profile];
+        const terms = [name, product, location].join(' ').toLowerCase().replaceAll('.', '');
+        const visible = query.split(/\s+/).every(word => terms.includes(word));
+        portrait.parentElement.hidden = !visible;
+        return visible;
+      });
+      gallery.classList.toggle('filtered', matches.length !== portraits.length);
+      empty.hidden = matches.length > 0;
+    }
+
+    search.addEventListener('input', filterGallery);
+    empty.querySelector('button').onclick = () => {
+      search.value = '';
+      filterGallery();
+      search.focus();
+    };
+    filterGallery();
+
+    function showProfile(portrait, direction = 0) {
+        dialog.querySelector(':scope > .photo')?.remove();
+        current = matches.indexOf(portrait);
+        navigation.style.display = matches.length > 1 ? 'flex' : 'none';
+        document.querySelector('#position').textContent = (current + 1) + ' / ' + matches.length;
+        const { name, location, product, phone } = profiles[portrait.dataset.profile];
+        profileName.textContent = name;
+        profilePhoto.src = portrait.querySelector('img').src;
+        profileLocation.textContent = location;
+        profileLocation.hidden = !location;
+        profileProduct.textContent = product || 'Product details coming soon';
+        profileContact.hidden = !phone;
+        if (phone) {
+          profileContact.href = `tel:${phone}`;
+          profileContact.setAttribute('aria-label', `Contact ${name} by phone`);
+        } else {
+          profileContact.removeAttribute('href');
+          profileContact.removeAttribute('aria-label');
+        }
+
+        window.clearTimeout(contactTimer);
+        contactNote.classList.remove('is-active');
+        contactNote.textContent = phone ? '' : 'Contact details coming soon.';
+
+        const source = portrait.querySelector('.photo').getBoundingClientRect();
+        if (!dialog.open) dialog.showModal();
+        dialog.scrollTop = 0;
+        if (reducedMotion.matches) return;
+
+        const frame = profilePhoto.parentElement;
+        const copy = dialog.querySelector('.profile-copy');
+        for (const element of [frame, copy, dialog]) {
+          element.getAnimations().forEach(animation => animation.cancel());
+        }
+        const timing = { duration: 360, easing: 'cubic-bezier(.19,.8,.22,1)' };
+        if (direction) {
+          frame.animate([{opacity: 0, transform: 'translateX(' + direction * 42 + 'px)'}, {opacity: 1, transform: 'none'}], timing);
+        } else {
+          const target = frame.getBoundingClientRect();
+          const dx = source.left + source.width / 2 - target.left - target.width / 2;
+          const dy = source.top + source.height / 2 - target.top - target.height / 2;
+          const start = 'translate(' + dx + 'px,' + dy + 'px) scale(' + source.width / target.width + ')';
+          const travel = frame.cloneNode(true);
+          travel.removeAttribute('id');
+          travel.firstElementChild.removeAttribute('id');
+          travel.setAttribute('aria-hidden', 'true');
+          Object.assign(travel.style, {
+            position: 'fixed', left: target.left + 'px', top: target.top + 'px',
+            width: target.width + 'px', height: target.height + 'px',
+            pointerEvents: 'none', zIndex: 5
+          });
+          dialog.append(travel);
+          frame.animate([{opacity: 0}, {opacity: 0, offset: .8}, {opacity: 1}], timing);
+          const flight = travel.animate([{transform: start}, {transform: 'none'}], timing);
+          flight.onfinish = () => travel.remove();
+        }
+        copy.animate([{opacity: 0, transform: 'translateY(15px)'}, {opacity: 1, transform: 'none'}], timing);
+    }
+
+    portraits.forEach(portrait => portrait.onclick = () => showProfile(portrait));
+
+    function step(direction) {
+      if (matches.length < 2) return;
+      showProfile(matches[(current + direction + matches.length) % matches.length], direction);
+    }
+    document.querySelector('#previous').onclick = () => step(-1);
+    document.querySelector('#next').onclick = () => step(1);
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'ArrowLeft') step(-1);
+      if (event.key === 'ArrowRight') step(1);
+    });
+
+    const art = dialog.querySelector('.profile-art');
+    let swipe;
+    art.addEventListener('touchstart', event => {
+      swipe = event.touches.length === 1 ? event.touches[0] : null;
+    }, {passive: true});
+    art.addEventListener('touchend', event => {
+      if (!swipe) return;
+      const dx = event.changedTouches[0].clientX - swipe.clientX;
+      const dy = event.changedTouches[0].clientY - swipe.clientY;
+      swipe = null;
+      if (Math.abs(dx) > Math.max(45, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
+    });
+
+    dialog.addEventListener('pointerdown', (event) => {
+      startedOnBackdrop = event.target === dialog;
+    });
+    dialog.addEventListener('click', (event) => {
+      if (startedOnBackdrop && event.target === dialog) dialog.close();
+      startedOnBackdrop = false;
+    });
+
+    profileContact.addEventListener('click', () => {
+      contactNote.textContent = 'Opening your phone app…';
+      contactNote.classList.add('is-active');
+      window.clearTimeout(contactTimer);
+      contactTimer = window.setTimeout(() => {
+        contactNote.textContent = '';
+        contactNote.classList.remove('is-active');
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
