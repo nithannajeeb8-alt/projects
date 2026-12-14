@@ -1,0 +1,72 @@
+media:
+  - name: edition_files
+    label: Edition HTML Files
+    input: editions
+    output: /editions
+    extensions: [html]
+    rename: safe
+
+content:
+  - name: homepage
+    label: Homepage Editions and Guests
+    type: file
+    path: homepage.json
+    fields:
+      - name: currentEdition
+        label: Current edition number (blank uses the highest edition number)
+        type: number
+      - name: editions
+        label: Editions
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: 'Edition {number}'
+        fields:
+          - name: number
+            label: Edition number
+            description: Use a unique whole number, such as 6.
+            type: number
+            required: true
+          - name: cover
+            label: Carousel image (ImageKit URL or existing image path)
+            type: string
+          - name: page
+            label: Existing edition page URL or path
+            type: string
+          - name: file
+            label: Upload or select an edition HTML file (overrides page link)
+            type: file
+            options:
+              media: edition_files
+              extensions: [html]
+          - name: theme
+            label: Theme
+            type: string
+          - name: date
+            label: Date (YYYY-MM-DD)
+            type: string
+          - name: venue
+            label: Venue
+            type: string
+          - name: description
+            label: Description
+            type: text
+          - name: guests
+            label: Edition guests
+            type: object
+            list:
+              collapsible:
+                collapsed: true
+                summary: '{name}'
+            fields:
+              - name: name
+                label: Guest name
+                type: string
+                required: true
+              - name: photo
+                label: ImageKit photo URL
+                description: Paste the image URL from ImageKit.
+                type: string
+                pattern: '^https://[^\s]+$'
+                required: true

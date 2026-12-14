@@ -1,0 +1,60 @@
+{
+  "currentEdition": 5,
+  "editions": [
+    {
+      "number": 1,
+      "page": "editions/edition-01.html",
+      "cover": "archive-covers/edition-01.webp"
+    },
+    {
+      "number": 2,
+      "page": "editions/edition-02.html",
+      "cover": "archive-covers/edition-02.webp"
+    },
+    {
+      "number": 3,
+      "page": "editions/edition-03.html",
+      "cover": "archive-covers/edition-03.webp"
+    },
+    {
+      "number": 4,
+      "page": "editions/edition-04.html",
+      "cover": "archive-covers/edition-04.webp"
+    },
+    {
+      "number": 5,
+      "page": "editions/edition-05.html",
+      "cover": "archive-covers/edition-05.webp",
+      "theme": "A celebration of ability, enterprise and togetherness.",
+      "description": "Makers with disabilities share and sell their work at the campus marketplace, with support from student volunteers and the college community.",
+      "date": "2026-11-26",
+      "venue": "MES Mampad College",
+      "guests": [
+        {
+          "name": "Dr. Roshan Bijlee K N",
+          "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6411.WEBP"
+        },
+        {
+          "name": "Rahman Mundodan",
+          "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6410.WEBP"
+        },
+        {
+          "name": "A Abdul Latheef",
+          "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6408.WEBP"
+        },
+        {
+          "name": "Athira Gopinath",
+          "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6409.WEBP"
+        },
+        {
+          "name": "Salam M",
+          "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6407.WEBP"
+        },
+        {
+          "name": "Dr. Gopiraj P V",
+          "photo": "https://ik.imagekit.io/asperanza/2026/guest/IMG_6419.WEBP"
+        }
+      ]
+    }
+  ]
+}
