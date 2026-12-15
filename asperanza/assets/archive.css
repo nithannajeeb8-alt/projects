@@ -1,0 +1,24 @@
+
+.az-years{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%;min-width:0}
+.az-years a,.mast-subnav .az-years a,#contact .az-years a{display:flex;align-items:center;justify-content:center;min-height:42px;padding:0;border-radius:9px;background:#f1eafa;color:#40265e;font:600 14px/1.2 "Familjen Grotesk",sans-serif;transition:background .2s,color .2s,transform .2s;text-decoration:none}
+.az-years a:is(:hover,:focus-visible,[aria-current]),.mast-subnav .az-years a:is(:hover,:focus-visible,[aria-current]){background:#573488;color:white}
+.az-years a:active{transform:scale(.96)}
+#contact .az-years{max-width:340px;margin-block:18px}
+#contact .az-years a{color:#fff;background:#ffffff16;border:1px solid #ffffff38}
+#contact .az-years a:is(:hover,:focus-visible,[aria-current]){background:white;color:#42256a}
+.mast-menu .mast-subnav{overflow-y:auto;overscroll-behavior:contain;max-height:calc(100dvh - 110px);width:min(310px,90vw)}
+.az-label{display:block;margin:12px 0 6px;color:#654982;font:600 11px/1.35 sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.az-directory{position:relative;flex:none;margin-left:auto}
+.az-directory summary{display:flex;align-items:center;border:1px solid #d8cce5;border-radius:99px;padding:0 15px;min-height:42px;cursor:pointer;color:#42256a;list-style:none}
+.az-directory summary::-webkit-details-marker{display:none}
+.az-directory summary:after{content:"⌄";margin-left:8px}
+.az-directory[open] summary{background:#42256a;color:white}
+.az-directory nav{position:absolute;right:0;top:calc(100% + 10px);padding:14px;width:min(300px,90vw);border:1px solid #e4daef;background:white;border-radius:16px;box-shadow:0 16px 45px #30194d22}
+.az-directory nav>a,.az-home>a{display:flex;align-items:center;min-height:42px;padding:0 10px;color:#42256a;border-radius:8px;text-decoration:none}
+.az-directory nav>a:hover,.az-home>a:hover{background:#f3eefa}
+.masthead:has(.az-directory){display:flex;gap:12px;flex-wrap:wrap}
+.masthead:has(.az-directory) .search{margin-left:auto;min-width:0}
+@media(max-width:660px){.masthead:has(.az-directory) .search{order:3;flex:1 1 100%;width:100%}.masthead:has(.az-directory){padding-block:10px;gap:8px}}
+.az-home{display:none}
+.nav-links:has(.az-home) .az-home .az-years a{justify-content:center;padding:0}
+@media(prefers-reduced-motion:reduce){.az-years a{transition:none;transform:none}}
