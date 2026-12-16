@@ -2786,6 +2786,62 @@ main .line-arrow{display:inline-block;width:.84em;height:.84em;vertical-align:ba
 <link rel="stylesheet" href="assets/contact.css">
 <link rel="stylesheet" href="assets/rhythm.css">
 <link rel="stylesheet" href="assets/finish.css?v=6">
+<style id="edition-depth">
+@layer shared {
+  #editions.v-archive {
+    background:radial-gradient(ellipse 65% 55% at 50% 46%,#a37ad5 0%,#68449c 46%,transparent 90%),
+      linear-gradient(158deg,#502c84,#25133f 88%)!important;
+  }
+  #editions .archive-panel .v-carousel {
+    height:calc(var(--panel)*.72)!important;
+  }
+  @media(max-width:560px){
+    #editions .archive-panel .v-carousel {height:calc(var(--panel)*.81)!important}
+  }
+  #editions .v-carousel::before {
+    content:"";position:absolute;pointer-events:none;left:50%;top:94%;
+    width:calc(var(--panel)*1.03);height:15%;transform:translate(-50%,-50%);
+    background:radial-gradient(ellipse closest-side,#10052599,#19093348 48%,transparent);
+  }
+  /* Move the side photos back along the cylinder while keeping the original curved mask. */
+  #editions .v-carousel .v-slide {
+    top:49%!important;--depth:.07;
+    transform:translate3d(calc(-50% + var(--shift,0%)),calc(-50% + var(--lift,0%)),0)
+      perspective(calc(var(--panel)*2.1)) translateZ(calc(var(--panel)*var(--depth)))
+      rotateZ(var(--bend,0deg)) rotateY(var(--turn,0deg)) rotateX(2deg) scale(var(--size,1))!important;
+  }
+  #editions .v-slide.is-near {--depth:-.32;filter:drop-shadow(0 10px 10px #14072b55)}
+  #editions .v-slide.is-far {--depth:-.86}
+  #editions .v-carousel .v-slide.is-active {
+    filter:drop-shadow(0 2px 1px #23113c77) drop-shadow(0 12px 13px #14062755)!important;
+  }
+  #editions .v-slide .archive-card-link {
+    --pitch:0deg;--yaw:0deg;
+    transform:perspective(calc(var(--panel)*1.65)) rotateX(var(--pitch)) rotateY(var(--yaw));
+    transition:transform .42s cubic-bezier(.2,.75,.25,1);
+  }
+  #editions .v-slide .archive-card-link::before {
+    background:linear-gradient(90deg,#200c4077,#27124638 50%,#200c4077)!important;
+    transition:opacity .55s ease!important;
+  }
+  #editions .archive-card-link::after {
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+    background:linear-gradient(110deg,#fff2,transparent 21% 78%,#20103522),
+      linear-gradient(90deg,#ffffff36,transparent 1.1% 98.9%,#ffffff29);
+  }
+  @media(prefers-reduced-motion:no-preference){
+    #editions .archive-card-link {animation:editionHover 5.2s ease-in-out infinite}
+    #editions .v-carousel::before {animation:editionShadow 5.2s ease-in-out infinite}
+    #editions .v-carousel:is(:focus-within,.is-tracking) .archive-card-link,
+    #editions .v-carousel:is(:focus-within,.is-tracking)::before {animation-play-state:paused}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #editions .v-slide .archive-card-link::before {transition:none!important}
+  }
+}
+@keyframes editionHover {0%,100%{translate:0 0}50%{translate:0 -1.9%}}
+@keyframes editionShadow {0%,100%{opacity:1}50%{opacity:.66}}
+</style>
 </head>
 <body id="top" data-page="0">
 <div aria-hidden="true" class="page-progress"><span id="page-progress-bar"></span></div>
@@ -3529,8 +3585,32 @@ function initializeArchiveCarousel(archive, current) {
   archive.after(marker);
   const currentIndex = editions.findIndex(slide => Number(slide.dataset.editionNumber) === current);
   // Project each card onto a horizontal arc. Recycle only at the hidden back seam.
+  // Keep the hit area still while only the photograph follows the pointer.
+  const tiltEnabled = matchMedia('(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference)');
+  let tilted;
+  function flattenPhoto() {
+    if (!tilted) return;
+    tilted.style.removeProperty('--pitch');
+    tilted.style.removeProperty('--yaw');
+    tilted = null;
+  }
+  archive.addEventListener('pointermove', event => {
+    const slide = event.target.closest('.v-slide.is-active');
+    if (!tiltEnabled.matches || event.pointerType !== 'mouse' || event.buttons || !slide) {
+      flattenPhoto();
+      return;
+    }
+    const rect = slide.getBoundingClientRect();
+    tilted = slide.querySelector('.archive-card-link');
+    tilted.style.setProperty('--pitch', (0.5 - (event.clientY-rect.top)/rect.height)*5 + 'deg');
+    tilted.style.setProperty('--yaw', ((event.clientX-rect.left)/rect.width-0.5)*7 + 'deg');
+  });
+  archive.addEventListener('pointerleave', flattenPhoto);
+  archive.addEventListener('pointerdown', flattenPhoto);
+  tiltEnabled.addEventListener('change', flattenPhoto);
   let previousPositions=[];
   function render(index) {
+    flattenPhoto();
     editions.forEach((slide,i)=>{
       const total=editions.length;
       let distance=(i-index+total)%total;
@@ -3542,10 +3622,10 @@ function initializeArchiveCarousel(archive, current) {
       slide.classList.toggle('is-active',!distance);
       slide.classList.toggle('is-near',depth===1);
       slide.classList.toggle('is-far',depth>=2);
-      slide.style.setProperty('--shift',(side*[0,93,150,185][Math.min(depth,3)])+'%');
+      slide.style.setProperty('--shift',(side*[0,95,150,185][Math.min(depth,3)])+'%');
       slide.style.setProperty('--turn',(side*[0,39,67,80][Math.min(depth,3)])+'deg');
-      slide.style.setProperty('--lift',[0,-9,-16,-20][Math.min(depth,3)]+'%');
-      slide.style.setProperty('--size',[1,.845,.68,.54][Math.min(depth,3)]);
+      slide.style.setProperty('--lift',[0,-6,-15,-20][Math.min(depth,3)]+'%');
+      slide.style.setProperty('--size',[1,.94,.72,.54][Math.min(depth,3)]);
       slide.style.setProperty('--bend',(-side*[0,6,10,12][Math.min(depth,3)])+'deg');
       ticks[i].classList.toggle('active',!distance);
       const link=slide.querySelector('a');
