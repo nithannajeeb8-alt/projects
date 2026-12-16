@@ -170,29 +170,79 @@
     }
     .intro .hint { margin: 1.3rem 0 0; color: var(--muted); font-size: clamp(.95rem, 1.65vw, 1.09rem); }
 
-    .portraits {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      align-items: end;
-      gap: clamp(12px, 2.1vw, 28px);
-      margin-block: 0;
-      padding-block: .75rem clamp(50px, 7vw, 94px);
-      padding-inline: 0;
+    /* Fixed-width columns with a centred last row, including search results. */
+    #entrepreneur-grid {
+      --columns: 2;
+      --gap: clamp(12px, 3.8vw, 20px);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: stretch;
+      gap: clamp(20px, 3vw, 34px) var(--gap);
+      width: min(510px, calc(100% - 2 * var(--edge2)));
+      margin: 0 auto;
+      padding: 12px 0 clamp(22px, 3vw, 42px);
       list-style: none;
     }
-    .portraits li { animation: arrive .45s var(--ease) both; animation-delay: calc(var(--order) * .05s); }
-    .portrait-button {
+    #entrepreneur-grid > li {
+      flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns) - .02px);
+      min-width: 0;
+      display: flex;
+    }
+    #entrepreneur-grid > li[hidden],
+    #entrepreneur-grid:not(:has(> li:not([hidden]))) { display: none; }
+    #entrepreneur-grid .portrait-button {
       position: relative;
-      display: block;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
       width: 100%;
-      padding: 5px;
-      border: 1px solid var(--line);
-      border-radius: 50% 50% 13px 13px / 29% 29% 13px 13px;
+      min-width: 0;
+      padding: clamp(5px, .62vw, 8px);
+      border: 1px solid #e2d9ee;
+      border-radius: 50% 50% 17px 17px / 29% 29% 17px 17px;
       background: #fff;
-      box-shadow: 0 6px 20px #31214b0c;
+      box-shadow: 0 3px 6px #32185306, 0 10px 24px -12px #3218532b;
       color: var(--ink);
+      text-align: center;
       cursor: pointer;
-      transition: transform .35s var(--ease), box-shadow .35s, border-color .35s;
+      scroll-margin-top: calc(var(--visible-header, 76px) + 16px);
+      transition: transform .32s var(--ease), box-shadow .32s, border-color .32s;
+    }
+    #entrepreneur-grid .photo {
+      width: 100%;
+      flex: none;
+      background: linear-gradient(150deg, #fff6ef, #f8eae2);
+      border-radius: 50% 50% 11px 11px / 35% 35% 11px 11px;
+    }
+    #entrepreneur-grid .photo img { object-fit: contain; object-position: center bottom; }
+    #entrepreneur-grid .profile-label {
+      display: grid;
+      flex: 1;
+      align-content: center;
+      margin: 0;
+      padding: clamp(12px, 1vw, 16px) 4px clamp(8px, .85vw, 13px);
+      line-height: 1.28;
+      letter-spacing: -.015em;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+    }
+    @media (min-width: 600px) {
+      #entrepreneur-grid {
+        --columns: 3;
+        --gap: clamp(16px, 2.4vw, 26px);
+        width: min(780px, calc(100% - 2 * var(--edge2)));
+      }
+    }
+    @media (min-width: 1024px) {
+      #entrepreneur-grid {
+        --columns: 5;
+        --gap: clamp(18px, 1.8vw, 28px);
+        width: var(--measure);
+      }
+    }
+    @layer shared {
+      #entrepreneur-grid .profile-label {font-size:clamp(15px,1.35vw,18px)!important}
     }
     .photo {
       position: relative;
@@ -221,25 +271,17 @@
     }
     .plus::before, .plus::after { grid-area: 1 / 1; width: 13px; height: 1.5px; background: currentColor; content: ""; }
     .plus::after { transform: rotate(90deg); }
-    .portrait-button:is(:hover, :focus-visible) {
+    #entrepreneur-grid .portrait-button:is(:hover, :focus-visible) {
       z-index: 1;
       transform: translateY(-4px);
       border-color: var(--violet);
       box-shadow: 0 15px 30px -14px #38205344;
     }
-    .portrait-button:is(:hover, :focus-visible) img { transform: scale(1.018); }
-    .portrait-button:is(:hover, :focus-visible) .plus { transform: rotate(90deg); background: var(--violet); color: white; }
-    .portrait-button:active { transform: scale(.965); }
+    #entrepreneur-grid .portrait-button:is(:hover, :focus-visible) img { transform: scale(1.018); }
+    #entrepreneur-grid .portrait-button:is(:hover, :focus-visible) .plus { transform: rotate(90deg); background: var(--violet); color: white; }
+    #entrepreneur-grid .portrait-button:active { transform: scale(.965); }
 
 
-    .portraits { row-gap: 38px; }
-    .portraits.filtered {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .portraits.filtered li { width: min(210px, 42%); padding: 0; }
-    .portraits:not(:has(li:not([hidden]))) { display: none; }
     .empty { text-align: center; padding-bottom: 72px; }
     .empty button { background: none; color: var(--violet); border: 0; text-decoration: underline; cursor: pointer; }
     .site-footer .wrap { min-height: 72px; border-top: 1px solid var(--line); }
@@ -344,9 +386,6 @@
     @media (max-width: 760px) {
       .intro h1 em { display: block; }
       .intro .hint { margin-top: 1rem; }
-      .portraits { grid-template-columns: repeat(6, minmax(0, 1fr)); max-width: 550px; }
-      .portraits li { grid-column: span 2; }
-      .portraits li:nth-child(4) { grid-column: 2 / span 2; }
     }
 
     @media (max-width: 540px) {
@@ -356,14 +395,9 @@
       .search { gap: 9px; padding-inline: 11px; }
       .search input { width: 115px; }
       .brand { gap: 4px; }
-      .portraits { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 18px; }
-      .portraits li:nth-child(n) { grid-column: auto; }
-      .portraits li:last-child { grid-column: 1 / -1; width: calc(50% - 9px); justify-self: center; }
-      .portraits.filtered li:last-child { width: 42%; }
       .intro h1 { font-size: 12vw; }
       .intro .hint { max-width: 28ch; margin-inline: auto; }
       .site-footer p, .back-top { font-size: .8rem; }
-      .portrait-button { padding: 3px; border-radius: 50% 50% 10px 10px / 29% 29% 10px 10px; }
       .plus { bottom: -13px; width: 33px; }
       .plus::before, .plus::after { width: 10px; }
       .profile-layout { grid-template-columns: 1fr; min-height: 0; }
@@ -411,7 +445,8 @@
         <input type="search" placeholder="Search profiles" aria-label="Search by name, product or place" id="search">
       </label></div>
 
-      <ul class="portraits wrap" id="profiles" aria-label="Entrepreneur portraits">
+      <a name="profiles" aria-hidden="true"></a>
+      <ul class="portraits wrap" id="entrepreneur-grid" aria-label="Entrepreneur portraits">
         <li style="--order: 0">
           <button class="portrait-button" type="button" data-profile="sunilkumar" aria-label="View P. K. Sunilkumar’s profile" aria-haspopup="dialog" id="sunilkumar">
             <span class="photo"><img src="https://ik.imagekit.io/asperanza/entrepreneurs/IMG_6473.WEBP?tr=w-640,q-85" alt="" width="1262" height="1577" decoding="async"></span>
@@ -518,7 +553,7 @@
     let startedOnBackdrop = false;
 
     const portraits = [...document.querySelectorAll('.portrait-button')];
-    const gallery = document.querySelector('#profiles');
+    const gallery = document.querySelector('#entrepreneur-grid');
     const search = document.querySelector('#search');
     const empty = document.querySelector('.empty');
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -546,6 +581,27 @@
       search.focus();
     };
     filterGallery();window.dispatchEvent(new Event('profiles:updated'));
+
+    // Reveal each original portrait once. Keep the buttons still and immediately usable.
+    if (!reducedMotion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
+      const entered = new IntersectionObserver(entries => {
+        let order = 0;
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const button = entry.target;
+          entered.unobserve(button);
+          if (reducedMotion.matches || search.value || button.matches(':focus') || dialog.open) continue;
+          const delay = Math.min(order++, 4) * 45;
+          const show = (part, wait, duration) => button.querySelector(part).animate(
+            [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
+            { delay: wait, duration, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' }
+          );
+          show('.photo', delay, 450);
+          show('.profile-label', delay + 85, 350);
+        }
+      }, { rootMargin: '0px 0px 32px' });
+      portraits.forEach(button => entered.observe(button));
+    }
 
     const profilesSeen = new WeakSet();
     function showProfile(portrait, direction = 0) {
