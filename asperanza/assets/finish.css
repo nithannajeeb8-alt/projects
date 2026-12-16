@@ -29,19 +29,19 @@
   :is(blockquote,.prompt){hanging-punctuation:first last}
   .quote-mark{position:absolute;transform:translateX(-100%)}
   .end-quote{position:absolute}
-  :where(main,dialog,#site-header) *{font-size:inherit!important}
+  :where(main,dialog,#site-header) *:where(:not(#campus,#campus *,#community,#community *)){font-size:inherit!important}
   main :is(h1,.impact-number,.impact-metric-value,#archive-title,#current-edition-title){font-size:var(--title)!important;line-height:1.06!important}
-  :is(main,dialog) h2,main :is(.step-number,.faculty-avatar,.faculty-initials){font-size:var(--heading)!important;line-height:1.08!important}
-  main :is(h3,.about-lead,.edition-theme,.lead,.prompt,.archive-card-title,.college-stats strong),.profile-product dd{font-size:var(--lead)!important}
-  :is(main,dialog) :is(p,li,dd,.actions a,.maker-directory,.original,.edition-link,.new-pill,.profile-label,.portrait-button,.contact-shortcut-text strong,.search input,.contact-main p,.flow h3,.faculty-card strong,.edition-guest-caption strong,.impact-stat-copy,.album figcaption strong,.video-link,summary){font-size:var(--body)!important}
-  :is(main,dialog) :is(.meta,dt,small,.impact-metric-index,.impact-stat-meta,.sky-nav,.kicker,.eyebrow,.edition-label,.gallery-stage-top,.gallery-stage-bottom,.gallery-card figcaption,.gallery-card figcaption strong,.gs-rec,.gs-w,.faculty-source,.edition-guest-caption span,#guest-gesture,#guest-position,.faculty-card p,.people p,.intro .hint,.cover figcaption span,.contact-bottom,.contact-shortcut-text small,.contact-note,.guide-image figcaption,.hero figure figcaption,.impact-photo figcaption span,.sky-kicker,.focus-frame b,.profile-hint),h2[data-label]::before{
+  :is(main,dialog) h2:where(:not(#campus,#campus *,#community,#community *)),main :is(.step-number,.faculty-avatar,.faculty-initials):where(:not(#campus,#campus *,#community,#community *)){font-size:var(--heading)!important;line-height:1.08!important}
+  main :is(h3,.about-lead,.edition-theme,.lead,.prompt,.archive-card-title,.college-stats strong):where(:not(#campus,#campus *,#community,#community *)),.profile-product dd{font-size:var(--lead)!important}
+  :is(main,dialog) :is(p,li,dd,.actions a,.maker-directory,.original,.edition-link,.new-pill,.profile-label,.portrait-button,.contact-shortcut-text strong,.search input,.contact-main p,.flow h3,.faculty-card strong,.edition-guest-caption strong,.impact-stat-copy,.album figcaption strong,.video-link,summary):where(:not(#campus,#campus *,#community,#community *)){font-size:var(--body)!important}
+  :is(main,dialog) :is(.meta,dt,small,.impact-metric-index,.impact-stat-meta,.sky-nav,.kicker,.eyebrow,.edition-label,.gallery-stage-top,.gallery-stage-bottom,.gallery-card figcaption,.gallery-card figcaption strong,.gs-rec,.gs-w,.faculty-source,.edition-guest-caption span,#guest-gesture,#guest-position,.faculty-card p,.people p,.intro .hint,.cover figcaption span,.contact-bottom,.contact-shortcut-text small,.contact-note,.guide-image figcaption,.hero figure figcaption,.impact-photo figcaption span,.sky-kicker,.focus-frame b,.profile-hint):where(:not(#campus,#campus *,#community,#community *)),h2[data-label]::before{
     font-size:var(--note)!important;font-weight:550!important;line-height:1.42!important
   }
   .hero figure figcaption strong{font-size:var(--body)!important}
-  main :is(h1,h2) em{font-size:inherit!important;line-height:inherit!important}
+  main :is(h1,h2) em:where(:not(#campus,#campus *,#community,#community *)){font-size:inherit!important;line-height:inherit!important}
   body:not([data-page="0"]) em{font-family:"Instrument Serif",Georgia,serif!important;font-weight:400!important;font-style:italic!important}
   :is(.hero,.showcase,.tint){background:var(--tint)!important}
-  .container:not(.nav-row,.archive-panel),.wrap:not(.portraits),#campus .gallery-scroll-shell{width:var(--measure)!important;max-width:1220px!important;margin-inline:auto!important;padding-inline:0!important}
+  .container:not(.nav-row,.archive-panel):where(:not(#campus *)),.wrap:not(.portraits){width:var(--measure)!important;max-width:1220px!important;margin-inline:auto!important;padding-inline:0!important}
   .flow .flow-track article{box-shadow:0 7px 18px color-mix(in srgb,var(--dark) 7%,transparent)!important}
   .flow .flow-track article img{background:var(--tint)!important}
   .flow-track .portrait-button{box-shadow:0 6px 16px color-mix(in srgb,var(--dark) 7%,transparent)!important}
@@ -160,34 +160,17 @@
   @media(hover:hover){#editions .v-slide.is-active:hover img{scale:1.026}}
   @media(max-width:900px){#editions .v-carousel{--panel:min(69vw,550px)}}
   @media(max-width:560px){#editions .v-carousel{--panel:76vw;height:calc(var(--panel)*.74)!important}#editions .v-slide{aspect-ratio:1.55!important}}
-  /* Photographic contact sheet, developed by scrolling in either direction. */
-  #campus{display:block!important;height:auto!important;overflow:visible!important}
-  #campus .gallery-scroll-shell{--frame:clamp(275px,calc(100svh - var(--visible-header,76px) - 28px),655px);height:calc(var(--frame) + 122svh)!important;margin-top:24px!important;overflow:visible!important}
-  #campus .gallery-stage{position:sticky!important;top:calc(var(--visible-header,76px) + 10px)!important;height:var(--frame)!important;min-height:0!important;padding:4px 0!important;gap:10px!important}
-  #campus .gallery-grid{min-height:0!important;max-height:none!important}
-  #campus .gallery-card img{clip-path:inset(0 0 var(--wipe-bottom,100%) 0)!important}
-  #campus .gallery-card figcaption{opacity:var(--caption-opacity,0)!important;letter-spacing:0!important}
-  @media(max-width:700px){#campus .gallery-card figcaption span{display:none!important}}
-  #campus .gallery-stage :is(.gallery-stage-top,.gallery-stage-bottom){letter-spacing:.035em!important;gap:10px!important}
-  #campus .gallery-card.done .gc-slate:before,#campus .gallery-card.done .gs-rec i{animation:none!important}
-  #campus .gc-scan{box-shadow:0 0 12px #9c83db80}
-  #campus .gs-rec i{background:#802963}
-  @media(max-width:700px){
-    #campus .gallery-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;grid-template-rows:1fr 1.6fr 1fr 1fr!important}
-    #campus .gallery-card figcaption{padding:18px 5px 4px!important;text-transform:none!important}
-    #campus .gallery-card figcaption strong{letter-spacing:0!important}
-    #campus .gallery-stage :is(.gallery-stage-top,.gallery-stage-bottom){letter-spacing:0!important;text-transform:none!important}
-    #campus .gs-rec{top:10px;left:10px;letter-spacing:0;gap:4px;text-transform:none}
-    #campus .gc-slate:after{inset:5px;background-size:9px 1px,1px 9px,9px 1px,1px 9px,9px 1px,1px 9px,9px 1px,1px 9px}
-    #campus .gs-w{display:none}
-  }
+  /* The original photography grid and step typography live in the homepage. */
+  #campus{--muted:#736984;font-size:16px}
+  #campus .gallery-card figcaption strong{letter-spacing:normal!important}
+  #community .community-step h3{letter-spacing:-.025em!important}
   #impact .impact-photo figcaption{background:var(--shade)!important}
   #impact .impact-stat-meta{line-height:1.3!important}
   .video-link{display:inline-flex;align-items:center;gap:10px;background:var(--dark);color:white;border-radius:99px;min-height:50px;padding:10px 16px;font-weight:600;text-decoration:none}
   .guide-image{align-self:center;background:var(--tint);padding:clamp(18px,3.5vw,48px);border-radius:16px}
   .guide-image figcaption{margin-top:18px}
   @media(max-width:420px){.guide-image{padding:14px}.video-link{padding:10px 12px;gap:7px}}
-  @media(prefers-reduced-motion:reduce),(max-height:390px){
+  @media(prefers-reduced-motion:reduce){
     #campus .gallery-scroll-shell{height:auto!important}
     #campus .gallery-stage{position:relative!important;top:0!important;height:clamp(480px,75svh,680px)!important}
     #campus .gallery-card img{clip-path:none!important}
@@ -238,8 +221,6 @@
   #impact .impact-stat-meta{gap:8px!important;flex-wrap:wrap!important}
   #impact .impact-primary-stat{gap:12px!important;justify-content:center!important}
   #impact .impact-stat-copy{margin:0!important}
-  #campus .gallery-card figcaption{line-height:1.12!important}
-  #campus .gallery-card figcaption strong{line-height:1.16!important}
   @media(max-width:480px){
    #current-edition .edition-facts{gap:9px!important}
    #current-edition .edition-facts dd{font-size:var(--note)!important;font-weight:600!important}
@@ -247,15 +228,8 @@
    #impact .impact-metric{display:grid!important;grid-template-columns:auto 1fr!important;align-items:center!important;gap:8px 16px!important}
    #impact .impact-metric :is(.impact-metric-index,p){grid-column:1/-1}
    #impact .impact-metric h3{font-size:var(--body)!important}
-   #campus .gs-rec{top:14px!important;left:12px!important;letter-spacing:0!important;gap:4px!important;text-transform:none!important}
-   #campus .gs-rec i{width:5px;height:5px}
-   #campus .gallery-stage-bottom{gap:6px!important}
-   .gallery-progress-track{flex:1 1 auto!important;min-width:0!important;max-width:80px!important}
   }
   @media(max-width:360px){
-   #campus .gallery-stage-top>span:first-child{max-width:23ch}
-   #campus .gallery-stage-bottom{letter-spacing:0!important}
-   #campus .gallery-stage-bottom .gallery-progress-track{display:none!important}
    .contact-shortcut{gap:7px!important}
    #current-edition .edition-guest-card{grid-template-columns:35% minmax(0,1fr)!important}
    #current-edition .edition-guest-caption{padding:10px!important}
@@ -276,13 +250,6 @@
  #editions .archive-card-link{clip-path:url(#curved-face);overflow:hidden;background:var(--dark)}
  #editions .archive-card-link:before{transition:none!important}
  #editions .archive-card-title{transition:opacity .32s var(--ease)!important}
- @media(max-width:700px){
-  #campus .gallery-card .gc-slate:after{inset:5px!important}
-  #campus .gallery-card .gs-rec{top:13px!important;left:10px!important}
- }
- @media(max-width:360px){
-  #campus .gallery-card .gs-rec i{display:none}
- }
 }
 @layer shared {
  #contact .contact-main{max-width:none!important;width:100%!important}
@@ -302,8 +269,6 @@
  .az-lightbox{background:color-mix(in srgb,var(--ink) 70%,black)!important}
  .az-lightbox::backdrop{background:color-mix(in srgb,var(--ink) 85%,transparent)!important}
  .az-lightbox button{background:var(--dark)!important;color:white!important}
- #campus .gallery-card{contain:layout paint}
- #campus .is-live .gallery-card:not(.done) img{will-change:clip-path}
  #campus .gc-slate:before,#campus .gs-rec i{animation-iteration-count:infinite!important}
 }
 @layer shared {
