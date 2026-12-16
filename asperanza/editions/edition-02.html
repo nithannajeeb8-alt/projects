@@ -842,7 +842,8 @@ html:has(.viewer[open]){overflow:hidden}
 </style><link rel="stylesheet" href="../assets/navigation.css">
 <link rel="stylesheet" href="../assets/contact.css">
 <link rel="stylesheet" href="../assets/rhythm.css">
-<link rel="stylesheet" href="../assets/finish.css?v=5">
+<link rel="stylesheet" href="../assets/finish.css?v=6">
+<style>[data-az-pending]:not(:focus-within){opacity:0}</style>
 </head>
 <body id="top" data-page="2">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -965,5 +966,5 @@ const cover=document.querySelector('.cover .shot')
 if(cover)new MutationObserver(()=>{let img=cover.querySelector('img:not([aria-hidden])');if(img)mat(img)}).observe(cover,{childList:true,subtree:true,attributes:true,attributeFilter:['aria-hidden']})
 document.addEventListener('load',e=>{if(e.target instanceof HTMLImageElement)mat(e.target)},true)
 document.querySelectorAll('.shot img,.focus-frame img').forEach(mat)
-})();</script><script src="../assets/navigation.js?v=5" defer></script><script src="../assets/motion.js" defer></script></body>
+})();</script><script src="../assets/navigation.js?v=5" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
 </html>
