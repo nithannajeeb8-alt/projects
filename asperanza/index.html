@@ -3154,7 +3154,7 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
 const mk=(c,t,h)=>{const e=document.createElement('span');e.className=c;e.setAttribute('aria-hidden','true');if(h)e.innerHTML=h;return e};
 cards.forEach((c,i)=>{const n=String(i+1).padStart(2,'0');c.style.setProperty('--i',i);
  c.prepend(mk('gc-slate','', '<b class="gs-rec"><i></i>Frame '+n+'</b><b class="gs-w">Developing</b>'));
- c.append(mk('gc-scan'))});
+ c.append(mk('gc-veil'),mk('gc-scan'),mk('gc-flash'))});
 if ('IntersectionObserver' in window) {
  new IntersectionObserver(([entry]) => {
   st.classList.toggle('is-live', entry.isIntersecting);
