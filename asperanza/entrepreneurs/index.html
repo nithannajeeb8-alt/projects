@@ -388,7 +388,8 @@
 <link rel="stylesheet" href="../assets/navigation.css">
 <link rel="stylesheet" href="../assets/contact.css">
 <link rel="stylesheet" href="../assets/rhythm.css">
-<link rel="stylesheet" href="../assets/finish.css?v=5">
+<link rel="stylesheet" href="../assets/finish.css?v=6">
+<style>[data-az-pending]:not(:focus-within){opacity:0}</style>
 </head>
 <body id="top" data-page="6">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -583,11 +584,14 @@
         }
         if (reducedMotion.matches || hasAnimated) return;
 
-        const timing = { duration: 360, easing: 'cubic-bezier(.19,.8,.22,1)' };
+        const timing = { duration: direction ? 320 : 455, easing: 'cubic-bezier(.22,.72,.22,1)' };
         if (direction) {
           frame.animate([{transform: 'translateX(' + direction * 12 + 'px)'}, {transform: 'none'}], timing);
         } else {
           const target = frame.getBoundingClientRect();
+          if(source.right < 0 || source.left > innerWidth || !source.width || !target.width){
+            frame.animate([{opacity:0},{opacity:1}],timing);
+          } else {
           const dx = source.left + source.width / 2 - target.left - target.width / 2;
           const dy = source.top + source.height / 2 - target.top - target.height / 2;
           const start = 'translate(' + dx + 'px,' + dy + 'px) scale(' + source.width / target.width + ')';
@@ -604,8 +608,9 @@
           frame.animate([{opacity: 0}, {opacity: 0, offset: .8}, {opacity: 1}], timing);
           const flight = travel.animate([{transform: start}, {transform: 'none'}], timing);
           flight.onfinish = () => travel.remove();
+          }
         }
-        copy.animate([{opacity: 0, transform: 'translateY(15px)'}, {opacity: 1, transform: 'none'}], timing);
+        copy.animate([{opacity: 0, transform: 'translateY(9px)'}, {opacity: 1, transform: 'none'}], {...timing, duration: 355, delay: direction ? 45 : 105, fill: 'backwards'});
     }
 
     portraits.forEach(portrait => portrait.onclick = () => showProfile(portrait));
@@ -660,5 +665,5 @@
     }
     window.addEventListener('hashchange', openLinkedProfile);
     openLinkedProfile();
-  </script><script src="../assets/navigation.js?v=5" defer></script><script src="../assets/motion.js" defer></script></body>
+  </script><script src="../assets/navigation.js?v=5" defer></script><script src="../assets/motion.js?v=8" defer></script></body>
 </html>
