@@ -1,65 +1,137 @@
+
 (() => {
   const header = document.querySelector('#site-header');
-  const menu = header.querySelector('#main-navigation');
+  const nav = header.querySelector('#main-navigation');
   const toggle = header.querySelector('.menu-toggle');
-  const main = document.querySelector('main');
+  const pill = nav.querySelector('.nav-pill');
+  const progress = header.querySelector('.hd-progress');
+  const main = document.querySelector('#main');
   const skip = document.querySelector('.skip-link');
   const compact = matchMedia('(max-width: 900px)');
-  const links = [...menu.querySelectorAll('a')];
-  const editions = document.querySelector('#editions');
-  const current = document.querySelector('[data-menu][aria-current]');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  const links = [...nav.querySelectorAll(':scope > a')];
+  const targets = links.map(link => link.getAttribute('href').startsWith('#') ? document.querySelector(link.hash) : null);
+  const menuLinks = [...nav.querySelectorAll('a')];
   let open = false;
+  let active = null;
+  let lastScroll = scrollY;
+  let frame = 0;
 
-  function setMenu(next, refocus = false) {
-    open = next && compact.matches;
-    menu.classList.toggle('is-open', open);
-    menu.inert = compact.matches && !open;
+  function placeHighlight(link) {
+    if (compact.matches || !link) {
+      pill.style.opacity = '0';
+      return;
+    }
+    pill.style.width = link.offsetWidth + 6 + 'px';
+    pill.style.transform = `translate3d(${link.offsetLeft-3}px,-50%,0)`;
+    pill.style.opacity = '1';
+  }
+
+  function setMenu(next, returnFocus = false) {
+    const changed = next !== open;
+    open = next;
+    nav.inert = compact.matches && !open;
     main.inert = open;
-    if (skip) skip.inert = open;
+    skip.inert = open;
+    nav.classList.toggle('is-open', open);
     document.body.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
-    if (open || refocus) toggle.focus({preventScroll:true});
-    document.dispatchEvent(new Event('asperanza:menu'));
+    header.classList.remove('is-hidden');
+    if (open) toggle.focus({preventScroll:true});
+    else if (returnFocus && compact.matches) toggle.focus({preventScroll:true});
+    if (changed) document.dispatchEvent(new Event('asperanza:menu'));
   }
 
-  toggle.addEventListener('click', () => setMenu(!open, true));
-  compact.addEventListener('change', () => setMenu(false));
-  menu.addEventListener('click', event => {
-    const link = event.target.closest('a');
-    if (!link || !open) return;
+  toggle.addEventListener('click', () => setMenu(!open, open));
+  nav.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (!open || !link) return;
+    const target = link.getAttribute('href').startsWith('#') ? document.querySelector(link.hash) : null;
     setMenu(false);
-    const hash = link.getAttribute('href');
-    if (hash.startsWith('#')) {
-      const target = document.getElementById(hash.slice(1));
+    if (target) {
       target.tabIndex = -1;
       requestAnimationFrame(() => target.focus({preventScroll:true}));
     }
   });
   document.addEventListener('keydown', event => {
     if (!open) return;
-    if (event.key === 'Escape') setMenu(false, true);
-    if (event.key !== 'Tab') return;
-    event.preventDefault();
-    const items = [toggle, ...links];
-    const index = items.indexOf(document.activeElement);
-    items[(index + (event.shiftKey ? -1 : 1) + items.length) % items.length].focus();
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      setMenu(false, true);
+    } else if (event.key === 'Tab') {
+      const stops = [toggle, ...menuLinks];
+      const current = stops.indexOf(document.activeElement);
+      const movement = event.shiftKey ? -1 : 1;
+      const next = current < 0 ? 0 : (current + movement + stops.length) % stops.length;
+      event.preventDefault();
+      stops[next].focus();
+    }
   });
+  compact.addEventListener('change', () => {
+    const returnFocus = compact.matches && nav.contains(document.activeElement);
+    setMenu(false, returnFocus);
+    placeHighlight(active);
+  });
+  reduce.addEventListener('change', () => header.classList.remove('is-hidden'));
 
-  const measure = () => document.documentElement.style.setProperty('--visible-header', header.offsetHeight + 'px');
-  new ResizeObserver(measure).observe(header);
-  measure();
-  setMenu(false);
-  if (editions) {
-    const link = menu.querySelector('[data-menu="editions"]');
-    new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) {
-        current?.removeAttribute('aria-current');
-        link.setAttribute('aria-current','location');
-      } else {
-        link.removeAttribute('aria-current');
-        current?.setAttribute('aria-current','page');
+  links.forEach(link => {
+    link.addEventListener('pointerenter', () => placeHighlight(link));
+    link.addEventListener('focus', () => placeHighlight(link));
+  });
+  nav.addEventListener('pointerleave', () => placeHighlight(active));
+  nav.addEventListener('focusout', event => {
+    if (!nav.contains(event.relatedTarget)) placeHighlight(active);
+  });
+  header.addEventListener('focusin', () => header.classList.remove('is-hidden'));
+
+  function updateScroll() {
+    frame = 0;
+    const top = scrollY;
+    const distance = top - lastScroll;
+    const available = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${available > 0 ? top / available : 0})`;
+    header.classList.toggle('is-scrolled', top > 16);
+    if (Math.abs(distance) > 9 || top === 0) {
+      header.classList.toggle('is-hidden', distance > 0 && top > header.offsetHeight * 2 &&
+        !compact.matches && !open && !reduce.matches && !header.contains(document.activeElement));
+      lastScroll = top;
+    }
+    const page=Number(document.body.dataset.page);
+    let current = links[page===0?0:page===6?2:page===7?3:1];
+    targets.forEach((target, index) => {
+      if(!target || !index)return;
+      const rect=target.getBoundingClientRect();
+      if(rect.top<=innerHeight*.5 && rect.bottom>innerHeight*.35)current=links[index];
+    });
+    if (current !== active) {
+      if (active) {
+        active.classList.remove('is-active');
+        active.removeAttribute('aria-current');
       }
-    }, {threshold:.35}).observe(editions);
+      active = current;
+      if (active) {
+        active.classList.add('is-active');
+        active.setAttribute('aria-current', 'location');
+      }
+      placeHighlight(active);
+    }
   }
+
+  function measureHeader() {
+    document.documentElement.style.setProperty('--visible-header', header.offsetHeight + 'px');
+    placeHighlight(active);
+  }
+  addEventListener('scroll', () => {
+    if (!frame) frame = requestAnimationFrame(updateScroll);
+  }, {passive:true});
+  addEventListener('resize', measureHeader, {passive:true});
+  if ('ResizeObserver' in window) new ResizeObserver(measureHeader).observe(header);
+  addEventListener('pageshow',()=>{setMenu(false);measureHeader();updateScroll()});
+  document.fonts.ready.then(measureHeader);
+  setMenu(false);
+  measureHeader();
+  updateScroll();
 })();
+
+(()=>{const header=document.getElementById('site-header');if(!header)return;let pending=false;const update=()=>{pending=false;header.classList.toggle('editor-scrolled',scrollY>28)};addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});update()})();

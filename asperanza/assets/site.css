@@ -141,7 +141,7 @@ main h1, main h2 { text-wrap: balance; }
   align-items: stretch;
   justify-content: stretch;
   width: min(100%, 284px);
-  max-height: calc(100dvh - var(--site-header-height) - 20px);
+  max-height: calc(100svh - var(--site-header-height) - 20px);
   padding: 7px;
   gap: 2px;
   overflow: auto;
