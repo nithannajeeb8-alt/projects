@@ -1,17 +1,71 @@
 (()=>{
 const one=(s,el=document)=>el.querySelector(s),all=(s,el=document)=>[...el.querySelectorAll(s)],quiet=matchMedia('(prefers-reduced-motion: reduce)'),ease='cubic-bezier(.2,.75,.25,1)';
 const blocked=()=>document.hidden||document.body.classList.contains('menu-open')||one('dialog[open]');
-function once(nodes,play){
- if(quiet.matches)return;
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);if(!quiet.matches)play(e.target)}}),{rootMargin:'0px 0px -4% 0px'});
- nodes.forEach(n=>io.observe(n))
+// Prepare a small set of nearby images; never block reading on a slow network.
+const preparing=new WeakMap(),running=new Set();
+function prepare(img){
+ if(!img||img.hidden)return Promise.resolve();
+ const source=img.currentSrc||img.src;
+ if(preparing.get(img)?.source===source)return preparing.get(img).promise;
+ if(img.loading==='lazy')img.loading='eager';
+ const promise=img.decode?img.decode().catch(()=>{}):Promise.resolve();
+ preparing.set(img,{source,promise});
+ return promise;
+}
+function entrance(node,frames,duration,delay=0){
+ if(quiet.matches||!node.animate)return Promise.resolve();
+ const motion=node.animate(frames,{duration,delay,easing:ease,fill:'backwards'});
+ running.add(motion);
+ return motion.finished.catch(()=>{}).finally(()=>running.delete(motion));
+}
+quiet.addEventListener('change',()=>{if(quiet.matches)for(const a of running)a.cancel()});
+const rise=(node,distance,duration,delay)=>entrance(node,
+ [{opacity:0,translate:'0 '+distance+'px'},{opacity:1,translate:'0 0'}],duration,delay);
+function once(nodes,play,warm){
+ if(quiet.matches||!nodes.length)return;
+ if(!('IntersectionObserver' in window)){nodes.forEach(n=>play(n,true));return}
+ const pending=new Set(nodes);
+ const near=warm&&new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting){near.unobserve(e.target);warm(e.target)}
+ },{rootMargin:'300px 0px'});
+ function show(node,skip){
+  if(!pending.delete(node))return;
+  io.unobserve(node);near?.unobserve(node);
+  node.removeAttribute('data-az-pending');
+  if(!quiet.matches)play(node,skip);
+ }
+ const io=new IntersectionObserver(entries=>{
+  for(const e of entries)if(e.isIntersecting)show(e.target,e.boundingClientRect.bottom<80);
+ },{rootMargin:'0px 0px -24px 0px'});
+ for(const node of nodes){
+  node.setAttribute('data-az-pending','');
+  near?.observe(node);io.observe(node);
+ }
+ document.addEventListener('focusin',e=>{
+  for(const node of pending)if(node.contains(e.target))show(node,true);
+ });
+ quiet.addEventListener('change',()=>{if(quiet.matches)for(const node of pending)show(node,true)});
 }
 if(document.body.dataset.page!=='0'){
- once(all('main h1,main h2,main .meta,main .heading p,.cover>div>p,.cover .actions,.intro .hint,.intro .search,.contact-main,.contact-shortcuts,.duties article,.split figure,.route a,#guide details,.detail-notes,.thanks-note,.album figcaption,.focus-intro p,.reel-cover,main .cover figure,.album .shot,.focus-frame'),el=>{
- const heading=el.matches('h1,h2'),photo=el.matches('figure,.shot,.focus-frame,.reel-cover');
- const start=heading?{clipPath:'inset(-15% -5% 100% -5%)',translate:'0 .12em',opacity:.1}:photo?{clipPath:'inset(7% 0 7% 0 round 12px)',opacity:.55}:{opacity:0,translate:'0 15px'};
- el.animate([start,{opacity:1,translate:'0 0',clipPath:'inset(-15% -5% -15% -5%)'}],{duration:heading?720:620,delay:el.matches('p,.actions')?70:0,easing:ease,fill:'backwards'})
- })
+ const targets=all('main h1,main h2,main .meta,main .heading p,.cover>div>p,.cover .actions,.intro .hint,.intro .search,.contact-main,.contact-shortcuts,.duties article,.split figure,.route a,#guide details,.detail-notes,.thanks-note,.focus-intro p,.reel-cover,main .cover figure,.album figure,.focus-frame,.split .lead,.section-intro,.guide-image,.steps li,.record-format,.prompt,.intro .eyebrow');
+ const group=new Set(targets);
+ once(targets.filter(el=>{
+  for(let n=el.parentElement;n;n=n.parentElement)if(group.has(n))return false;
+  return true;
+ }), (el,skip)=>{
+  if(skip)return;
+  const photo=el.matches('figure,.focus-frame,.reel-cover,.guide-image');
+  if(photo){
+   const img=one('img',el);
+   prepare(img);
+   rise(el,12,560,30);
+   const cap=one('figcaption',el);
+   if(cap)rise(cap,6,370,115);
+  }else{
+   const secondary=el.matches('p,.actions,.hint,.search,.contact-shortcuts');
+   rise(el,el.matches('h1,h2')?14:9,secondary?420:510,secondary?65:0);
+  }
+ },el=>prepare(one('img',el)));
 }
 const list=one('#profiles');
 if(list){
@@ -67,16 +121,38 @@ for(const row of all('.flow')){
  row.addEventListener('scroll',()=>{if(!loop&&playing&&!hot&&!busy)touch()},{passive:true});
  document.addEventListener('toggle',e=>{if(e.target.matches('dialog'))run()},true);
  document.addEventListener('close',run,true);
- new ResizeObserver(reset).observe(row);quiet.addEventListener('change',reset);
+ let measuredWidth=-1;
+ new ResizeObserver(([entry])=>{
+  const width=entry.target.getBoundingClientRect().width;
+  if(width!==measuredWidth){measuredWidth=width;reset()}
+ }).observe(row);quiet.addEventListener('change',reset);
  if(directory){one('#search').addEventListener('input',reset);window.addEventListener('profiles:updated',reset)}
  new IntersectionObserver(es=>{playing=es[0].isIntersecting;run()}).observe(row);
- layout();ready=quiet.matches;
- once([row],async()=>{
-  const edge=row.getBoundingClientRect(),visible=[...track.children].filter(x=>!x.hidden&&x.getBoundingClientRect().left<edge.right&&x.getBoundingClientRect().right>edge.left).reverse();
-  row.animate([{opacity:0},{opacity:1}],{duration:440,easing:ease});
-  const moves=visible.map((x,j)=>x.animate([{translate:(edge.left-x.getBoundingClientRect().right-22)+'px 0',opacity:1},{translate:'0 0',opacity:1}],{duration:780,delay:65*j,fill:'backwards',easing:'cubic-bezier(.19,.77,.21,1)'}).finished);
-  await Promise.allSettled(moves);ready=true;run()
- });
+ layout();measuredWidth=row.getBoundingClientRect().width;ready=quiet.matches;
+ // Measure before starting any animations so siblings share the same first frame.
+ function visibleCards(){
+  const edge=row.getBoundingClientRect();
+  return [...track.children].filter(x=>!x.hidden).map(x=>({x,rect:x.getBoundingClientRect()}))
+   .filter(({rect})=>rect.left<edge.right&&rect.right>edge.left);
+ }
+ once([row],async(_,skip)=>{
+  try{
+   if(skip||busy||row.contains(document.activeElement))return;
+   const rowLeft=row.getBoundingClientRect().left;
+   const shown=visibleCards().reverse();
+   const moves=[];
+   for(const [j,{x,rect}] of shown.entries()){
+    const delay=Math.min(j,5)*50;
+    prepare(one('img',x));
+    const dx=rect.right-rowLeft+12;
+    moves.push(entrance(x,[{translate:-dx+'px 0',opacity:0},{translate:'0 0',opacity:1}],610,delay));
+    for(const label of all('.profile-label,.guest-copy,.maker-copy,.maker-card>div,.faculty-card>div:not(.faculty-avatar,.faculty-initials),.faculty-card>strong,.faculty-card>small,.faculty-card>h3,.faculty-card>p',x)){
+     moves.push(rise(label,7,370,delay+125));
+    }
+   }
+   await Promise.all(moves);
+  }finally{ready=true;run()}
+ },()=>visibleCards().forEach(({x})=>prepare(one('img',x))));
  quiet.addEventListener('change',()=>ready=true);
  row.addEventListener('pointerenter',e=>{hot=e.pointerType==='mouse';run()});
  row.addEventListener('pointerleave',()=>{hot=false;run()});
@@ -104,17 +180,30 @@ async function display(i){
 }
 function schedule(){
  clearTimeout(timer);
- if(visible&&!quiet.matches&&!hover&&!cover.matches(':focus-visible')&&!blocked())timer=setTimeout(()=>change(1),5100)
+ if(visible&&!quiet.matches&&!hover&&!cover.matches(':focus-visible')&&!blocked()){
+  prepare(one('img',shots[mod(current+1)]));
+  timer=setTimeout(()=>change(1),5100)
+ }
 }
 async function change(delta){
  clearTimeout(timer);const id=++serial;requested=mod(requested+delta);
  const item=slides[requested],next=item.img.cloneNode();next.loading='eager';next.classList.add('alt-highlight');next.sizes='(max-width:760px) 94vw, 54vw';
  try{await next.decode()}catch{if(id===serial)schedule();return}
  if(id!==serial)return;
- const old=one('img:not(.alt-highlight)',cover);one('.alt-highlight',cover)?.remove();cover.append(next);
- if(!quiet.matches){await next.animate([{opacity:0},{opacity:1}],{duration:440,easing:ease}).finished.catch(()=>{})}
+ const old=one('img:not(.alt-highlight)',cover);
+ one('.alt-highlight',cover)?.remove();
+ cover.append(next);
+ const cap=caption.parentElement;
+ const fade=entrance(next,[{opacity:0},{opacity:1}],480);
+ await entrance(cap,[{opacity:1},{opacity:0}],145);
  if(id!==serial){next.remove();return}
- old.remove();next.classList.remove('alt-highlight');current=requested;caption.textContent=item.title;number.textContent=(current+1)+' / '+slides.length;cover.setAttribute('aria-label','View photograph · '+item.img.alt);schedule()
+ current=requested;
+ caption.textContent=item.title;
+ number.textContent=(current+1)+' / '+slides.length;
+ cover.setAttribute('aria-label','View photograph · '+item.img.alt);
+ await Promise.all([fade,rise(cap,5,310,0)]);
+ if(id!==serial){next.remove();return}
+ old.remove();next.classList.remove('alt-highlight');schedule()
 }
 function gestures(el,fn){
  let start,skip=false;
