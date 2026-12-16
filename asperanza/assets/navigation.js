@@ -14,7 +14,7 @@
   const menuLinks = [...nav.querySelectorAll('a')];
   let open = false;
   let active = null;
-  let lastScroll = scrollY;
+
   let frame = 0;
 
   function placeHighlight(link) {
@@ -31,6 +31,7 @@
     const changed = next !== open;
     open = next;
     nav.inert = compact.matches && !open;
+    document.documentElement.classList.toggle("menu-locked", open);
     main.inert = open;
     skip.inert = open;
     nav.classList.toggle('is-open', open);
@@ -45,7 +46,7 @@
 
   toggle.addEventListener('click', () => setMenu(!open, open));
   nav.addEventListener('click', event => {
-    const link = event.target.closest('a[href^="#"]');
+    const link = event.target.closest('a[href]');
     if (!open || !link) return;
     const target = link.getAttribute('href').startsWith('#') ? document.querySelector(link.hash) : null;
     setMenu(false);
@@ -88,15 +89,10 @@
   function updateScroll() {
     frame = 0;
     const top = scrollY;
-    const distance = top - lastScroll;
+
     const available = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${available > 0 ? top / available : 0})`;
     header.classList.toggle('is-scrolled', top > 16);
-    if (Math.abs(distance) > 9 || top === 0) {
-      header.classList.toggle('is-hidden', distance > 0 && top > header.offsetHeight * 2 &&
-        !compact.matches && !open && !reduce.matches && !header.contains(document.activeElement));
-      lastScroll = top;
-    }
     const page=Number(document.body.dataset.page);
     let current = links[page===0?0:page===6?2:page===7?3:1];
     targets.forEach((target, index) => {
@@ -134,4 +130,3 @@
   updateScroll();
 })();
 
-(()=>{const header=document.getElementById('site-header');if(!header)return;let pending=false;const update=()=>{pending=false;header.classList.toggle('editor-scrolled',scrollY>28)};addEventListener('scroll',()=>{if(!pending){pending=true;requestAnimationFrame(update)}},{passive:true});update()})();
