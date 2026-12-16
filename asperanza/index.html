@@ -1153,11 +1153,11 @@ linear-gradient(currentColor,currentColor) 100% 100%/18px 2px no-repeat,linear-g
 .gc-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(22,11,37,.55),rgba(41,19,77,.35));clip-path:inset(0 0 var(--wipe-bottom,100%) 0);opacity:calc(1 - var(--p,0))}
 .gc-scan{position:absolute;left:0;right:0;top:calc(100% - var(--wipe-bottom,100%));height:3px;z-index:3;pointer-events:none;background:#d3caf9;box-shadow:0 0 14px 3px rgba(165,145,227,.95),0 0 46px 12px rgba(140,119,211,.45);opacity:var(--scan,0);transform:translateY(-50%)}
 .gc-flash{position:absolute;inset:0;z-index:4;pointer-events:none;background:#fff;opacity:0}
-.gallery-card.done .gc-flash{animation:gsFlash .7s ease-out}
-.gallery-card.done{animation:gsPop .7s cubic-bezier(.2,.75,.25,1)}
+.gallery-card.done .gc-flash{animation:gsFlash .44s ease-out}
+.gallery-card.done{animation:gsPop .48s cubic-bezier(.2,.75,.25,1)}
 @keyframes gsShim{0%{transform:translate3d(-70%,0,0)}60%,100%{transform:translate3d(70%,0,0)}}
 @keyframes gsRec{50%{opacity:.15}}
-@keyframes gsFlash{0%{opacity:.85}100%{opacity:0}}
+@keyframes gsFlash{0%{opacity:.38}100%{opacity:0}}
 @keyframes gsPop{0%{transform:scale(.985)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.gc-slate::before,.gs-rec i,.gallery-card.done,.gallery-card.done .gc-flash{animation:none!important}.gc-scan{display:none}}
 </style>
@@ -1662,14 +1662,14 @@ main>section:not(#hero):not(#spirit) .kicker{font-size:11px!important;font-weigh
 .site-header.editor-scrolled::before{background:linear-gradient(110deg,rgba(66,39,116,.91),rgba(52,31,91,.93))!important;backdrop-filter:blur(16px) saturate(115%)!important;-webkit-backdrop-filter:blur(16px) saturate(115%)!important;box-shadow:0 3px 16px #21143219}
 @media(max-width:900px){.site-header .nav-links{animation:none!important;background:linear-gradient(145deg,#57318f,#40266f)!important}}
 /* Entries settle once, rather than disappearing while reading or scrolling back. */
-main>section:not(#hero):not(#spirit) [data-reveal-text],main>section:not(#hero):not(#spirit) [data-reveal]{transform:translate3d(0,13px,0);transition:opacity .4s ease,transform .52s var(--editor-ease)!important}
+main>section:not(#hero):not(#spirit) [data-reveal-text],main>section:not(#hero):not(#spirit) [data-reveal]{transform:translate3d(0,13px,0);transition:opacity .46s var(--ease),transform .56s var(--ease)!important}
 main>section:not(#hero):not(#spirit) [data-reveal-text].is-in,main>section:not(#hero):not(#spirit) [data-reveal].is-in{opacity:1!important;transform:none!important}
 .editor-line{display:block;max-width:100%}
 .editor-line:empty{display:none}
 @keyframes editorLineIn{from{clip-path:inset(-.18em 0 100% 0);transform:translateY(.12em);opacity:.1}to{clip-path:inset(-.18em 0 -.18em 0);transform:none;opacity:1}}
 @keyframes editorPhotoIn{from{clip-path:inset(7% 0 7% 0 round 12px);opacity:.5}to{clip-path:inset(0 round 0);opacity:1}}
 [data-reveal-text].is-in .editor-line{animation:editorLineIn .58s var(--editor-ease) both;animation-delay:calc(var(--editor-line,0)*75ms)}
-[data-reveal].is-in.college-photo img,[data-reveal-text].is-in .guest-photo img{animation:editorPhotoIn .64s var(--editor-ease) both}
+[data-reveal-text].is-in .guest-photo img{animation:editorPhotoIn .64s var(--editor-ease) both}
 @media(max-width:700px){
  :root{--editor-space:54px}
  main>section:not(#hero):not(#spirit) h2{font-size:clamp(30px,8vw,38px)!important;line-height:1.08!important;letter-spacing:-.043em!important}
@@ -2362,30 +2362,20 @@ main > section:not(#hero):not(#spirit) { scroll-margin-top: 10px; }
 }
 
 @keyframes asperanza-text-reveal {
-  from { clip-path: inset(100% -4% -6% -4%); transform: translateY(.34em); opacity: 0; }
-  to { clip-path: inset(-6% -4% -8% -4%); transform: translateY(0); opacity: 1; }
+  from {opacity:0;transform:translateY(.2em)}
+  to {opacity:1;transform:none}
 }
-@keyframes asperanza-image-reveal {
-  from { clip-path: inset(100% 0 0 0); opacity: .25; }
-  to { clip-path: inset(0); opacity: 1; }
-}
-@media (prefers-reduced-motion: no-preference) {
-  [data-reveal-text].is-in .editor-line,
-  [data-reveal-text].is-in h2:not(:has(.editor-line)),
-  h2[data-reveal-text].is-in,
-  .sky-copy.is-in .sky-kicker {
-    animation: asperanza-text-reveal .78s cubic-bezier(.2,.72,.2,1) both;
-    animation-delay: calc(var(--editor-line,0) * 135ms);
+@media (prefers-reduced-motion:no-preference) {
+  [data-reveal-text].is-in .editor-line {
+    animation:asperanza-text-reveal .52s cubic-bezier(.2,.75,.25,1) backwards;
+    animation-delay:calc(var(--editor-line,0)*65ms);
   }
-  .edition-guest.is-in .guest-stage,
-  .impact-photo.is-in img,
-  .college-photo.is-in img,
-  .new-heading.is-in + .maker-viewport,
-  .faculty-heading.is-in + .faculty-window,
-  #archive-title.is-in + .v-carousel {
-    animation: asperanza-image-reveal .85s cubic-bezier(.2,.72,.2,1) both;
-    animation-delay: 110ms;
+  .college-photo.is-in img {animation:none}
+  #current-edition .edition-guest-card.is-current {
+    transition:opacity .48s ease,translate .32s ease;
   }
+  #current-edition .guest-stage.is-quick .edition-guest-card.is-current {transition-duration:.28s}
+  #campus .gallery-card img {transition:transform .75s var(--ease),filter .35s!important}
 }
 </style>
 <style id="asperanza-gesture-feedback">
@@ -2637,9 +2627,9 @@ main p{text-wrap:pretty}
 @media(prefers-reduced-motion:no-preference){
  .is-in .kicker::before{transform-origin:left;animation:draw-rule .68s var(--glide) both}
  .archive-index i{transition:width .42s var(--glide),background .32s}
- #editions .is-active .archive-card-title,.is-current .edition-guest-caption>*{animation:lift-caption .5s var(--glide) .1s both}
- .is-current .edition-guest-caption span{animation-delay:.17s}
- #editions .is-active img,.is-current .edition-portrait img{animation:photo-settle 1.1s var(--glide) both}
+ #editions .is-active .archive-card-title,.edition-guest.is-in .is-current .edition-guest-caption>*{animation:lift-caption .4s var(--glide) .085s backwards}
+ .edition-guest.is-in .is-current .edition-guest-caption span{animation-delay:.145s}
+ #editions .is-active img,.edition-guest.is-in .is-current .edition-portrait img{animation:photo-settle .74s var(--glide) backwards}
  #current-edition .edition-overview.is-in .edition-facts>div{animation:lift-caption .55s var(--glide) .22s both}
  #current-edition .edition-overview.is-in .edition-facts>div+div{animation-delay:.31s}
  #community .community-step.is-in .step-number{animation:lift-caption .6s var(--glide) .14s both}
@@ -2835,6 +2825,7 @@ main .line-arrow{display:inline-block;width:.84em;height:.84em;vertical-align:ba
 @keyframes editionHover {0%,100%{translate:0 0}50%{translate:0 -1.9%}}
 @keyframes editionShadow {0%,100%{opacity:1}50%{opacity:.66}}
 </style>
+<style>[data-az-pending]:not(:focus-within){opacity:0}</style>
 </head>
 <body id="top" data-page="0">
 <div aria-hidden="true" class="page-progress"><span id="page-progress-bar"></span></div>
@@ -3137,9 +3128,9 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
  if ('IntersectionObserver' in window) {
    observer = new IntersectionObserver(entries => {
      entries.forEach(entry => {
-       if (entry.isIntersecting && entry.intersectionRatio >= .16) reveal(entry.target);
+       if (entry.isIntersecting) reveal(entry.target);
      });
-   }, {threshold:[0,.16],rootMargin:'-42px 0px -6% 0px'});
+   }, {threshold:0,rootMargin:'0px 0px -24px 0px'});
    items.forEach(element => observer.observe(element));
  } else items.forEach(reveal);
  // A keyboard jump directly into a panel should reveal its content immediately.
@@ -3156,6 +3147,18 @@ if('IntersectionObserver' in window)new IntersectionObserver(e=>{vis=e[0].isInte
  const stage=gallery?.querySelector('.gallery-stage');
  const cards=[...(gallery?.querySelectorAll('[data-gallery-card]')||[])];
  const count=document.getElementById('gallery-count'),fill=document.getElementById('gallery-progress-fill'),label=document.getElementById('gallery-progress-label');
+ // Decode each frame shortly before the sticky gallery reaches it.
+ if('IntersectionObserver' in window && gallery){
+   const preflight=new IntersectionObserver(([entry])=>{
+     if(!entry.isIntersecting)return;
+     preflight.disconnect();
+     for(const card of cards){
+       const img=card.querySelector('img');
+       if(img){img.loading='eager';img.decode?.().catch(()=>{})}
+     }
+   },{rootMargin:'300px 0px'});
+   preflight.observe(gallery);
+ }
  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
  let raf = 0, progress = -1;
  function paint(){
@@ -3552,7 +3555,23 @@ function initializeGuestCarousel(guestStage) {
     guestStage.nextElementSibling.style.display = 'none';
     return;
   }
-  browseSlides(guestStage, guestSlides.length, 0, (index, previous, manual) => {
+  let active=0, revision=0;
+  const portrait=i=>guestSlides[i].querySelector('img');
+  function warmPortrait(i){
+    const img=portrait(i);
+    if(!img||img.hidden)return Promise.resolve();
+    img.loading='eager';
+    return img.decode ? img.decode().catch(()=>{}) : Promise.resolve();
+  }
+  browseSlides(guestStage, guestSlides.length, 0, async (index, previous, manual) => {
+    const token=++revision;
+    if(previous>=0 && !portrait(index)?.naturalWidth){
+      await Promise.race([warmPortrait(index),new Promise(resolve=>setTimeout(resolve,manual?170:420))]);
+      if(token!==revision)return;
+    }
+    previous=active===index?-1:active;
+    active=index;
+    warmPortrait((index+1)%guestSlides.length);
     guestSlides.forEach((slide, i) => {
       slide.classList.toggle('is-under',i===previous);
       slide.classList.toggle('is-current', i === index);
@@ -3651,5 +3670,5 @@ browseSlides(lettering, phrases.length, 0, (index, previous) => {
   document.querySelector('#sky-n').textContent = String(index + 1).padStart(2, '0');
 }, {interval:4000});
 
-})();</script><script src="assets/navigation.js?v=5" defer></script><script src="assets/motion.js" defer></script></body>
+})();</script><script src="assets/navigation.js?v=5" defer></script><script src="assets/motion.js?v=8" defer></script></body>
 </html>
