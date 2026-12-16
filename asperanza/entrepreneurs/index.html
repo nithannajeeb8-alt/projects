@@ -271,16 +271,35 @@
     }
     .plus::before, .plus::after { grid-area: 1 / 1; width: 13px; height: 1.5px; background: currentColor; content: ""; }
     .plus::after { transform: rotate(90deg); }
-    #entrepreneur-grid .portrait-button:is(:hover, :focus-visible) {
-      z-index: 1;
-      transform: translateY(-4px);
-      border-color: var(--violet);
-      box-shadow: 0 15px 30px -14px #38205344;
+    @media (hover:hover) and (pointer:fine) {
+      #entrepreneur-grid .portrait-button:hover {
+        transform: translateY(-3px);
+        border-color: var(--violet);
+        box-shadow: 0 15px 30px -14px #38205344;
+      }
+      #entrepreneur-grid .portrait-button:hover img { transform: scale(1.012); }
     }
-    #entrepreneur-grid .portrait-button:is(:hover, :focus-visible) img { transform: scale(1.018); }
-    #entrepreneur-grid .portrait-button:is(:hover, :focus-visible) .plus { transform: rotate(90deg); background: var(--violet); color: white; }
-    #entrepreneur-grid .portrait-button:active { transform: scale(.965); }
-
+    #entrepreneur-grid .portrait-button:focus-visible { border-color:var(--violet) }
+    #entrepreneur-grid .portrait-button:active { transform:scale(.988); transition-duration:100ms }
+    @media (prefers-reduced-motion:no-preference) {
+      .prepare-cards #entrepreneur-grid .portrait-button:not(.ready):not(:focus-visible) {
+        opacity:0;
+      }
+      #entrepreneur-grid .portrait-button.entering {
+        animation: card-arrive 510ms cubic-bezier(.22,.75,.25,1) var(--wait,0ms) backwards;
+      }
+      #entrepreneur-grid .entering .profile-label {
+        animation: name-arrive 370ms cubic-bezier(.22,.75,.25,1) calc(var(--wait,0ms) + 85ms) backwards;
+      }
+      @keyframes card-arrive {
+        from {opacity:0;translate:0 11px}
+        to {opacity:1;translate:0 0}
+      }
+      @keyframes name-arrive {
+        from {opacity:0;translate:0 5px}
+        to {opacity:1;translate:0 0}
+      }
+    }
 
     .empty { text-align: center; padding-bottom: 72px; }
     .empty button { background: none; color: var(--violet); border: 0; text-decoration: underline; cursor: pointer; }
@@ -318,7 +337,7 @@
       box-shadow: 0 30px 95px rgb(31 13 53 / 28%);
     }
     .profile::backdrop { background: #241536a6; opacity: 0; transition: opacity .3s, display .3s allow-discrete, overlay .3s allow-discrete; }
-    .profile.motion-revisit::backdrop { transition:none }
+    @media (prefers-reduced-motion:reduce) { .profile::backdrop {transition:none} }
     .profile[open]::backdrop { opacity: 1; }
     @starting-style { .profile[open]::backdrop { opacity: 0; } }
     .profile-layout { display: grid; grid-template-columns: .86fr 1fr; min-height: 420px; }
@@ -424,6 +443,13 @@
 <link rel="stylesheet" href="../assets/rhythm.css">
 <link rel="stylesheet" href="../assets/finish.css?v=6">
 <style>[data-az-pending]:not(:focus-within){opacity:0}</style>
+<script>
+  // Arm the entrance before the first paint. Fail open if initialisation is interrupted.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.documentElement.classList.add('prepare-cards');
+    window.cardFallback = setTimeout(() => document.documentElement.classList.remove('prepare-cards'), 2000);
+  }
+</script>
 </head>
 <body id="top" data-page="6">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -582,30 +608,61 @@
     };
     filterGallery();window.dispatchEvent(new Event('profiles:updated'));
 
-    // Reveal each original portrait once. Keep the buttons still and immediately usable.
-    if (!reducedMotion.matches && 'IntersectionObserver' in window && Element.prototype.animate) {
-      const entered = new IntersectionObserver(entries => {
+    const root = document.documentElement;
+    const motions = new Set();
+    function stopMotion() {
+      for (const animation of motions) animation.cancel();
+      motions.clear();
+    }
+    function move(element, start, duration, delay = 0) {
+      if (reducedMotion.matches || !element.animate) return;
+      const animation = element.animate([start, {opacity:1, transform:'none'}], {
+        duration, delay, easing:'cubic-bezier(.22,.72,.25,1)', fill:'backwards'
+      });
+      motions.add(animation);
+      animation.onfinish = animation.oncancel = () => motions.delete(animation);
+    }
+    let entered;
+    function settle(button) {
+      entered?.unobserve(button);
+      button.classList.add('ready');
+      button.classList.remove('entering');
+    }
+    function settleAll() {
+      entered?.disconnect();
+      root.classList.remove('prepare-cards');
+      portraits.forEach(settle);
+    }
+    if (root.classList.contains('prepare-cards')) {
+      entered = new IntersectionObserver(entries => {
         let order = 0;
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
           const button = entry.target;
-          entered.unobserve(button);
-          if (reducedMotion.matches || search.value || button.matches(':focus') || dialog.open) continue;
-          const delay = Math.min(order++, 4) * 45;
-          const show = (part, wait, duration) => button.querySelector(part).animate(
-            [{ opacity: 0, translate: '0 8px' }, { opacity: 1, translate: '0 0' }],
-            { delay: wait, duration, easing: 'cubic-bezier(.2,.75,.25,1)', fill: 'backwards' }
-          );
-          show('.photo', delay, 450);
-          show('.profile-label', delay + 85, 350);
+          if (!entry.isIntersecting || button.classList.contains('ready')) continue;
+          settle(button);
+          if (reducedMotion.matches || search.value || dialog.open || button.matches(':focus')) continue;
+          button.style.setProperty('--wait', Math.min(order++, 4) * 40 + 'ms');
+          button.classList.add('entering');
         }
-      }, { rootMargin: '0px 0px 32px' });
-      portraits.forEach(button => entered.observe(button));
+      }, {rootMargin:'0px 0px 36px'});
+      for (const button of portraits) {
+        entered.observe(button);
+        button.addEventListener('animationend', e => {
+          if (e.animationName === 'card-arrive') button.classList.remove('entering');
+        });
+        button.addEventListener('focus', () => settle(button));
+      }
+      search.addEventListener('input',settleAll);
+      clearTimeout(window.cardFallback);
     }
-
+    reducedMotion.addEventListener('change', () => {
+      if (reducedMotion.matches) { settleAll(); stopMotion(); }
+    });
+    dialog.addEventListener('close', () => { if (!dialog.open) stopMotion(); });
     const profilesSeen = new WeakSet();
     function showProfile(portrait, direction = 0) {
-        dialog.querySelector(':scope > .photo')?.remove();
+        settle(portrait);
+        stopMotion();
         current = matches.indexOf(portrait);
         navigation.style.display = matches.length > 1 ? 'flex' : 'none';
         document.querySelector('#position').textContent = (current + 1) + ' / ' + matches.length;
@@ -627,46 +684,24 @@
         window.clearTimeout(contactTimer);
         contactNote.textContent = phone ? '' : 'Contact details coming soon.';
 
-        dialog.classList.toggle("motion-revisit", profilesSeen.has(portrait));
-        const source = portrait.querySelector('.photo').getBoundingClientRect();
-        if (!dialog.open) dialog.showModal();
+        const opening = !dialog.open;
+        if (opening) dialog.showModal();
         dialog.scrollTop = 0;
-        const hasAnimated = profilesSeen.has(portrait);
+        const first = !profilesSeen.has(portrait);
         profilesSeen.add(portrait);
+        if (reducedMotion.matches) return;
+
+        // Animate the real portrait in its own frame; no detached copy to jump on resize.
         const frame = profilePhoto.parentElement;
         const copy = dialog.querySelector('.profile-copy');
-        for (const element of [frame, copy, dialog]) {
-          element.getAnimations().forEach(animation => animation.cancel());
+        if (opening && first) {
+          move(frame, {opacity:.15, transform:'translateY(7px) scale(.97)'}, 425);
+          move(copy, {opacity:0, transform:'translateY(7px)'}, 350, 65);
+        } else if (!opening) {
+          const shift = direction * 8;
+          move(frame, {opacity:.45, transform:'translateX(' + shift + 'px)'}, 285);
+          move(copy, {opacity:.45, transform:'translateX(' + shift * .6 + 'px)'}, 265, 20);
         }
-        if (reducedMotion.matches || hasAnimated) return;
-
-        const timing = { duration: direction ? 320 : 455, easing: 'cubic-bezier(.22,.72,.22,1)' };
-        if (direction) {
-          frame.animate([{transform: 'translateX(' + direction * 12 + 'px)'}, {transform: 'none'}], timing);
-        } else {
-          const target = frame.getBoundingClientRect();
-          if(source.right < 0 || source.left > innerWidth || !source.width || !target.width){
-            frame.animate([{opacity:0},{opacity:1}],timing);
-          } else {
-          const dx = source.left + source.width / 2 - target.left - target.width / 2;
-          const dy = source.top + source.height / 2 - target.top - target.height / 2;
-          const start = 'translate(' + dx + 'px,' + dy + 'px) scale(' + source.width / target.width + ')';
-          const travel = frame.cloneNode(true);
-          travel.removeAttribute('id');
-          travel.firstElementChild.removeAttribute('id');
-          travel.setAttribute('aria-hidden', 'true');
-          Object.assign(travel.style, {
-            position: 'fixed', left: target.left + 'px', top: target.top + 'px',
-            width: target.width + 'px', height: target.height + 'px',
-            pointerEvents: 'none', zIndex: 5
-          });
-          dialog.append(travel);
-          frame.animate([{opacity: 0}, {opacity: 0, offset: .8}, {opacity: 1}], timing);
-          const flight = travel.animate([{transform: start}, {transform: 'none'}], timing);
-          flight.onfinish = () => travel.remove();
-          }
-        }
-        copy.animate([{opacity: 0, transform: 'translateY(9px)'}, {opacity: 1, transform: 'none'}], {...timing, duration: 355, delay: direction ? 45 : 105, fill: 'backwards'});
     }
 
     portraits.forEach(portrait => portrait.onclick = () => showProfile(portrait));
@@ -687,6 +722,7 @@
     art.addEventListener('touchstart', event => {
       swipe = event.touches.length === 1 ? event.touches[0] : null;
     }, {passive: true});
+    art.addEventListener('touchcancel', () => { swipe = null; }, {passive:true});
     art.addEventListener('touchend', event => {
       if (!swipe) return;
       const dx = event.changedTouches[0].clientX - swipe.clientX;
