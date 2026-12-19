@@ -1,0 +1,1 @@
+{"name":"asperanza-private-studio","private":true,"type":"module","scripts":{"deploy":"wrangler deploy","check":"wrangler deploy --dry-run"},"dependencies":{"jose":"^6.1.0"},"devDependencies":{"wrangler":"^4.42.0"}}
