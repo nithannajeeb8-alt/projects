@@ -1,0 +1,34 @@
+ASPERANZA STUDIO 2.0   /   MES MAMPAD COLLEGE
+
+Extract the kit. Keep it private. It is an editor, not a website deployment.
+
+1. Open Asperanza-Studio-2.html in desktop Chrome or Edge.
+2. In Practice, open Preview and choose Click to edit. Select an outlined field.
+3. Choose Annual checklist to prepare the next year. Use Files & AI prompt
+   for a fresh prompt when the year changes. The included prompt is for 06.
+4. To work on current content, connect GitHub or open a fresh Studio draft.
+   Search the loaded version first. The supplied practice copy starts in 2026.
+5. On shared computers use private file downloads only. Browser recovery is
+   an optional setting for trusted devices. Delete local drafts before handover.
+6. Review changes with a second person. Keep write access with faculty unless
+   protected branches and required independent reviews are configured.
+
+Read Studio-2-Handbook.pdf before publishing. For optional private hosting see
+hosted/ADMIN-SETUP.md. Keep the hosted folder beside the HTML file.
+
+Verification scope
+Chromium tests covered draft recovery, named copies, visual editing, returning
+entrepreneurs, 390 and 1280 pixel layouts, duplicate checks, new-year generation,
+three-way comparisons and conflicting updates. GitHub publication, rollbacks,
+proposal creation, approval and merge used simulated responses. ImageKit and
+live checks were tested with simulated responses. The optional Worker requires
+configuration and deployment. No live services were changed. No independent
+security audit, real device or production account test was performed.
+
+The Malayalam switch translates navigation, many controls and guidance.
+Full documents, detailed help and some error messages remain in English.
+The actual public website retains its own language, styles and animations.
+
+Before entering credentials, confirm this editor using a trusted independent
+copy of its SHA-256 value. Keep the department's master copy private.
+bf0660bc7919bac130955bed32a5a9495d6ae2ddeaf9758a1d9479ee1d315388  Asperanza-Studio-2.html
