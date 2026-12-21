@@ -237,17 +237,6 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
 .rome-caption{display:none}
 .contact h2{max-width:900px;font-size:clamp(48px,8vw,112px);line-height:.92;letter-spacing:-.095em}
 .contact h2 em{display:inline-block}
-@media(min-width:701px){
-  .intro,.work,.manifesto,#about,.skills,.rome-build,.contact{min-height:100svh}
-  .intro{align-content:center}
-  .work,.skills{display:flex;flex-direction:column;justify-content:center}
-  .manifesto{display:flex;flex-direction:column;justify-content:center}
-  #about{display:flex;align-items:center}
-  .rome-build{display:flex;flex-direction:column;justify-content:center}
-  .rome-scene-wrap{height:min(53vw,650px)}
-  .rome-sculptor{height:min(70vw,880px)}
-  .contact{display:flex;flex-direction:column;justify-content:flex-end}
-}
 @media(max-width:700px){
   .rome-build{padding:58px 22px 48px;background-color:#171612;background-image:radial-gradient(ellipse at 50% 55%,rgba(128,82,42,.14),transparent 65%)}
   .rome-heading{min-height:clamp(190px,54vw,260px);padding:58px 0 22px}
@@ -271,7 +260,7 @@ body{overflow-x:clip}
 html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y!important;overscroll-behavior-y:auto!important}
 .jack-band{
   position:relative;isolation:isolate;overflow:hidden;
-  min-height:clamp(270px,32vw,430px);
+  min-height:clamp(190px,20vw,280px);
   display:flex;flex-direction:column;justify-content:center;
   background:
     radial-gradient(ellipse at 18% 30%,rgba(190,151,92,.14),transparent 38%),
@@ -281,8 +270,8 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
 .jack-band:before,.jack-band:after{content:"";position:absolute;left:0;right:0;height:1px;background:rgba(23,22,18,.22);z-index:1}
 .jack-band:before{top:0}.jack-band:after{bottom:0}
 .jack-band-label{display:flex;justify-content:space-between;gap:20px;padding:0 var(--gutter,5vw);margin-bottom:clamp(22px,3vw,38px);font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;color:#5e594f}
-.jack-track{position:relative;display:flex;width:100%;overflow:hidden;white-space:nowrap;align-items:center;min-height:clamp(130px,17vw,230px);background:#171612;color:#f2eee6;transform:translateZ(0)}
-.jack-track-run{flex:0 0 auto;display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px);font:800 clamp(60px,11.5vw,172px)/.85 var(--sans);letter-spacing:-.095em;text-transform:uppercase;will-change:transform;animation:jack-marquee-right 24s linear infinite}
+.jack-track{position:relative;display:flex;width:100%;overflow:hidden;white-space:nowrap;align-items:center;min-height:clamp(76px,9vw,130px);background:#171612;color:#f2eee6;transform:translateZ(0)}
+.jack-track-run{flex:0 0 auto;display:flex;align-items:center;gap:clamp(20px,3vw,48px);padding-right:clamp(20px,3vw,48px);font:800 clamp(30px,5.2vw,84px)/.9 var(--sans);letter-spacing:-.06em;text-transform:uppercase;will-change:transform;animation:jack-marquee-right 24s linear infinite}
 .jack-track-run i{font-style:normal;color:#c7a56b;font-size:.38em;letter-spacing:0}
 @keyframes jack-marquee-right{from{transform:translateX(-100%)}to{transform:translateX(0)}}
 .jack-card{
@@ -350,19 +339,17 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
 }
 .rome-caption{display:none}
 @media(min-width:1000px){
-  .jack-band{min-height:clamp(330px,36vw,500px)}
-  .jack-track{min-height:clamp(180px,20vw,280px)}
   .rome-heading{min-height:clamp(420px,45vw,620px)}
   .rome-scene-wrap{height:clamp(780px,66vw,1050px)}
   .rome-city{width:min(78vw,1250px)}
   .rome-sculptor{height:clamp(920px,75vw,1280px)}
 }
 @media(max-width:700px){
-  .jack-band{min-height:260px;padding:28px 0}
+  .jack-band{min-height:180px;padding:24px 0}
   .jack-band-label{font-size:8px;padding:0 22px}
-  .jack-track{min-height:140px}
-  .jack-track-run{font-size:clamp(58px,14vw,92px);gap:20px}
-  .jack-card{width:clamp(130px,30vw,190px);animation-duration:3.2s}
+  .jack-track{min-height:78px}
+  .jack-track-run{font-size:clamp(28px,8vw,44px);gap:14px;padding-right:14px}
+  .jack-card{width:clamp(80px,20vw,120px);animation-duration:3.2s}
   .rome-build{padding:68px 22px 34px}
   .rome-heading{min-height:clamp(340px,94vw,450px);padding:70px 0 0}
   .rome-heading .eyebrow{top:22px}
@@ -494,7 +481,7 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
   --statue-progress:0;
   --statue-rise:62%;
   position:relative!important;
-  min-height:165svh!important;
+
   padding:0!important;
   margin:0!important;
   overflow:clip!important;
@@ -568,7 +555,7 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
   mix-blend-mode:multiply;
 }
 @media(min-width:1000px){
-  .sky-statue-section{min-height:165svh!important}
+
   .rome-heading{top:clamp(72px,13vh,155px)!important}
   .rome-title{font-size:clamp(90px,10vw,158px)!important}
   .rome-sculptor{height:min(125svh,1450px)!important;bottom:-13%!important}
@@ -640,20 +627,13 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
 .apple-philosophy-foot .signature{font:italic 500 24px/1.2 var(--serif);color:#d8b46a;justify-self:start;align-self:end;text-align:left}
 
 @media(min-width:701px){
-  .apple-philosophy{padding:clamp(76px,7vw,112px) var(--gutter,5vw) clamp(54px,6vw,86px)}
-  .apple-philosophy-head{grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,92px)}
-  .apple-philosophy h2{font-size:clamp(38px,6.2vw,82px);margin-top:18px;max-width:560px}
-  .apple-philosophy-copy{padding-top:30px;max-width:520px}
-  .apple-philosophy-copy p{font-size:clamp(13px,1.05vw,15px);line-height:1.7;margin-bottom:12px}
-  /* Full-bleed stage: its clip edge is the screen edge, not the section padding. */
-  .apple-stage{width:100vw;max-width:none;height:clamp(330px,34vw,470px);margin:clamp(24px,3.4vw,48px) calc(50% - 50vw) 0}
+  .apple-philosophy-head{grid-template-columns:.9fr 1.1fr}
   .apple-stage:before{width:min(34vw,420px);height:min(22vw,245px);max-height:none}
   .apple-stage:after{left:43%;right:43%;top:50%}
   .apple-philosophy .apple-hand-left,.apple-philosophy .apple-hand-right{width:70%}
   .apple-philosophy .apple-hand-left{left:-29%}
   .apple-philosophy .apple-hand-right{right:-27%}
-  .apple-philosophy .apple-fruit{width:clamp(92px,8.5vw,124px)}
-  .apple-philosophy-foot{grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);padding-top:20px}
+  .apple-philosophy-foot{grid-template-columns:1fr 1fr}
   .apple-philosophy-foot .signature{font-size:clamp(20px,2.4vw,30px);justify-self:end;text-align:right}
 }
 @media(prefers-reduced-motion:reduce){
@@ -661,18 +641,9 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
   .apple-philosophy .apple-art{animation:none!important;opacity:1!important}
 }
 
-/* Other sections: let content set the height on laptops. */
-@media(min-width:701px){
-  .intro,.work,.manifesto,#about,.skills,.rome-build,.contact{min-height:0}
-  .intro{padding-top:clamp(100px,10vw,150px);padding-bottom:clamp(100px,10vw,150px)}
-  .work,.skills{display:block}
-  .manifesto,#about,.contact{display:block}
-}
-
-/* Rome is an intentional cinematic transition, not an accidental grey spacer. */
+/* Cloud backdrop */
 .sky-statue-section {
   background: #171612 !important;
-  min-height: 125svh !important;
 }
 .sky-statue-stage {
   background-color: #171612 !important;
@@ -682,12 +653,145 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
   background-size: cover !important;
   background-position: center center !important;
 }
-@media (min-width: 1000px) {
-  .sky-statue-section { min-height: 125svh !important; }
-  .sky-statue-stage { height: 100svh !important; }
+/* Desktop layout. Keep the same page edges, including on ultrawide displays.
+   Text can still reflow if browser zoom leaves very little room. */
+@media (min-width:701px) {
+  :root {
+    --screen:100vh;
+    --gutter:max(5vw, calc(50vw - 94vh));
+    --content-width:none;
+    --section-space:6vh;
+    --label-size:max(10px,min(.78vw,1.4vh));
+    --body-size:max(14px,min(1.12vw,2vh));
+    scroll-padding-top:0;
+  }
+  @supports (height:100dvh) {
+    :root { --screen:100dvh }
+  }
+  .top-anchor { scroll-margin-top:0 }
+  main > section:not(.work) { height:var(--screen); min-height:min-content }
+  .work { min-height:var(--screen) }
+  .eyebrow,.text-link,.skill .num,.social-links,.jack-band-label { font-size:var(--label-size) }
+
+  /* Cover */
+  .topbar { padding:clamp(12px,2.5vh,36px) var(--gutter) }
+  .hero-image {
+    width:90%;
+    height:calc(100% - max(7vh, 54px + clamp(12px,2.5vh,36px)));
+    bottom:0;
+  }
+  .hero-copy { left:var(--gutter); right:var(--gutter); bottom:5vh }
+  .nav,.availability { font-size:max(11px,min(.8vw,1.44vh)) }
+  .brand { font-size:max(13px,min(.95vw,1.7vh)) }
+  .hero-title { max-width:none; font-size:min(7.2vw,12.6vh) }
+  .hero-note { max-width:max(225px, min(22vw,40vh)); font-size:max(12px,min(1vw,1.8vh)) }
+  .hero-kicker { font-size:var(--label-size) }
+  .scroll-cue { right:var(--gutter); top:42% }
+  .type-row { font-size:min(14vw,27vh) }
+
+  .intro { align-content:center; column-gap:min(7vw,13vh) }
+  .intro h2 { font-size:min(4.65vw,8.5vh); max-width:14ch }
+  .intro-copy { max-width:none; padding-top:calc(var(--label-size) + 18px) }
+  .intro-copy p { font-size:max(17px,min(2vw,3.6vh)); line-height:1.5; max-width:40ch }
+  .intro-copy .small { font-size:var(--body-size); max-width:62ch }
+
+  /* The artwork occupies the space between the copy and signature. */
+  .apple-philosophy {
+    display:grid;
+    grid-template-rows:auto minmax(22vh,1fr) auto;
+    padding:5.5vh var(--gutter);
+    gap:2vh;
+  }
+  .apple-philosophy-head,.apple-philosophy-foot { margin:0; gap:min(6vw,11vh) }
+  .apple-philosophy h2 { font-size:min(6.1vw,10.8vh); max-width:9em; margin-top:2vh }
+  .apple-philosophy-copy { max-width:60ch; padding-top:2vh; font-size:var(--body-size) }
+  .apple-philosophy-copy p { font-size:inherit; line-height:1.52; margin-bottom:1.25vh }
+  .apple-philosophy-copy p:last-child { margin:0 }
+  .apple-stage { margin:0 calc(-1 * var(--gutter)); width:auto; height:auto }
+  .apple-philosophy .apple-hand-left,.apple-philosophy .apple-hand-right {
+    max-height:100%;
+  }
+  .apple-philosophy .apple-hand-left { object-position:right center }
+  .apple-philosophy .apple-hand-right { object-position:left center }
+  .apple-philosophy .apple-fruit { width:min(8.5vw,15vh) }
+  .apple-philosophy-foot { padding:0; align-items:end }
+  .apple-philosophy-foot p { max-width:66ch; font-size:max(11px,min(.9vw,1.6vh)); line-height:1.6 }
+  .apple-philosophy-foot .signature { font-size:min(2.5vw,4.5vh) }
+
+  /* Work can extend over multiple screens. */
+  .work,.skills { display:flex; flex-direction:column; justify-content:center }
+  .work { padding-block:9vh }
+  .section-head { margin-bottom:6vh }
+  .section-head h2 { font-size:min(6.5vw,11.6vh) }
+  .section-head p { font-size:max(11px,min(.9vw,1.6vh)); max-width:33ch }
+  .projects,.skill-grid { margin-top:0 }
+  .project { padding-block:max(22px,3.4vh); min-height:13vh }
+  .project h3 { font-size:min(2.7vw,4.8vh) }
+  .project p,.skill p { font-size:max(12px,min(.98vw,1.75vh)) }
+  .tag,.project-no,.footer,.about-image .image-label { font-size:max(9px,min(.72vw,1.28vh)) }
+
+  /* Compact interlude between the projects and biography. */
+  .jack-band {
+    --band-height:clamp(132px,21vh,18vw);
+    min-height:0; height:var(--band-height); padding:0;
+  }
+  .jack-band-label { position:absolute; top:8%; width:100%; margin:0 }
+  .jack-track { min-height:0; height:55% }
+  .jack-track-run { font-size:clamp(26px,calc(var(--band-height) * .25),64px); gap:2vw; padding-right:2vw }
+  .jack-card { width:calc(var(--band-height) * .36) }
+
+  /* Size the portrait independently of the biography. */
+  #about { display:grid; align-items:center; padding-block:4vh }
+  .about-grid { grid-template-columns:40% 1fr; gap:min(6vw,11vh); align-items:center }
+  .about-image { min-height:0; height:min(84vh,51vw); width:100% }
+  .about-text h2 { font-size:min(4.95vw,8.9vh); margin:1.9vh 0 2.8vh; line-height:1.01 }
+  .about-text p { font-size:var(--body-size); max-width:65ch; line-height:1.62; margin:0 }
+  .about-text p+p { margin-top:1.6vh }
+  .facts { margin-top:2.6vh }
+  .fact { padding:1.65vh 0 }
+  .fact small { margin-bottom:.7vh; font-size:max(9px,min(.73vw,1.3vh)) }
+  .fact strong { display:block; font-size:max(12px,min(1vw,1.8vh)) }
+  .stack-list { margin-top:2.4vh; padding-top:1.7vh; gap:.75vh 1.3vw; font-size:var(--label-size); line-height:1.45 }
+
+  .skill-grid { gap:min(1.35vw,2.4vh) }
+  .skill { min-height:28vh; padding:min(1.8vw,3.2vh); gap:2vh }
+  .skill h3 { font-size:max(18px,min(1.7vw,3vh)) }
+  .sky-statue-stage { position:relative!important; height:100%!important; min-height:0!important }
+  .rome-heading { top:11vh!important; width:90%!important }
+  .rome-title { font-size:min(9.6vw,16.5vh)!important }
+  .rome-sculptor { height:min(103vh,110vw)!important; bottom:-10%!important }
+
+  .contact { display:grid; grid-template-rows:1fr auto; padding-block:5vh 2vh }
+  .contact-main,.footer { width:100% }
+  .contact-main { align-self:center; gap:min(4vw,7vh); padding:0 }
+  .contact h2 { font-size:min(7.7vw,13.6vh); max-width:10em }
+  .contact-side { flex:0 0 max(240px,28%); max-width:none }
+  .contact-side p { max-width:38ch; font-size:var(--body-size) }
+  .contact-button { font-size:var(--label-size); padding:max(16px,2vh) max(22px,1.7vw) }
+  .footer { padding-block:2.4vh }
 }
-@media (max-width: 700px) {
-  .sky-statue-section { min-height: 155svh !important; }
+@media (min-width:701px) and (max-width:1000px) {
+  .about-grid { grid-template-columns:34% 1fr; gap:4vw }
+  .about-text h2 { font-size:5.2vw }
+  .skill-grid { grid-template-columns:repeat(2,1fr) }
+  .section-head p { max-width:26ch }
+  .skill { min-height:20vh }
+  .contact h2 { font-size:7vw }
+}
+@media (min-width:701px) and (max-height:700px), (min-width:701px) and (max-width:940px) and (max-height:800px) {
+  #about { padding-block:2.5vh }
+  .about-text h2 { font-size:min(4.8vw,8vh); margin:1.3vh 0 2vh }
+  .about-text p { font-size:13px; line-height:1.46 }
+  .facts,.stack-list { margin-top:1.8vh }
+  .fact,.stack-list { padding-block:1vh }
+  .apple-philosophy { padding-block:4vh }
+  .apple-philosophy-copy p { font-size:13px }
+  .scroll-cue { top:clamp(80px,calc(70vh - 230px),36vh) }
+}
+@media (min-width:701px) and (max-width:850px) {
+  .topbar { gap:8px }
+  .nav a { padding-inline:8px }
+  .availability { font-size:9px; padding-inline:10px }
 }
 </style>
 <noscript><style>html.intro-lock,body.intro-lock{overflow:auto!important;touch-action:auto!important}.intro-hidden{opacity:1!important;transform:none!important}.reveal{opacity:1!important;transform:none!important}
@@ -732,7 +836,7 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
 <a class="project reveal" href="https://nithan.in/PocketWise" aria-label="Open PocketWise"><div class="project-no">06</div><div><h3>PocketWise</h3><p>A personal finance app that logs spending straight from an iPhone Shortcut.</p></div><div class="tags"><span class="tag">Web app</span></div><span class="arrow" aria-hidden="true">↗</span></a>
 </div></section>
 
-<section class="jack-band" id="jack-band" aria-label="Jack of all trades">
+<aside class="jack-band" id="jack-band" aria-label="Jack of all trades">
   <div class="jack-band-label"><span>Curiosity, in motion</span><span>Many disciplines</span></div>
   <div class="jack-track" aria-hidden="true">
     <div class="jack-track-run">
@@ -743,7 +847,7 @@ html.intro-lock,body.intro-lock{overflow-x:hidden!important;overflow-y:auto!impo
     </div>
   </div>
   <img class="jack-card" src="jack-card.webp" alt="" width="1087" height="1447" loading="lazy" decoding="async">
-</section>
+</aside>
 
 <section class="section" id="about"><div class="about-grid"><div class="about-image reveal"><img src="nithan.webp" alt="Black-and-white portrait of Nithan Najeeb" width="1216" height="1536" loading="lazy" decoding="async"><span class="image-label">Nithan Najeeb / Portrait</span></div><div class="about-text reveal delay1"><div class="eyebrow">04 / A little about me</div><h2>Curious by nature.<br><em>Intentional</em> by design.</h2><p>I’m Nithan Najeeb, a B.Com student at MES College in Kerala, India, exploring the space between thoughtful design, practical technology and visual storytelling.</p><p>I enjoy understanding how systems work and turning ideas into useful things, from web interfaces and structured knowledge tools to experiments with locally run AI models. My approach is to stay curious, build deliberately and keep improving the details.</p><div class="facts"><div class="fact"><small>Also known as</small><strong>Rubin Stellar</strong></div><div class="fact"><small>Currently studying</small><strong>B.Com · MES College</strong></div><div class="fact"><small>Focus</small><strong>UI / UX &amp; web development</strong></div><div class="fact"><small>Researching</small><strong>Generative AI &amp; local LLMs</strong></div></div><div class="stack-list" aria-label="Tools and technologies"><span><b>Core</b> HTML5 · CSS3 · JavaScript</span><span><b>Motion</b> GSAP · Lottie · Canvas</span><span><b>R&amp;D</b> Ollama · Local LLMs</span></div></div></div></section>
 <section class="section skills" id="skills"><div class="section-head reveal"><div><div class="eyebrow">05 / Capabilities</div><h2>Where I<br>spend my curiosity.</h2></div><p>A growing toolkit across design, development and visual communication.</p></div><div class="skill-grid"><article class="skill reveal"><span class="num">01 / DESIGN</span><div><h3>UI / UX</h3><p>Information hierarchy, layout systems, responsive interfaces and interaction thinking.</p></div></article><article class="skill reveal delay1"><span class="num">02 / BUILD</span><div><h3>Web experiences</h3><p>Turning visual concepts into clean, responsive pages with purposeful motion.</p></div></article><article class="skill reveal delay2"><span class="num">03 / EXPLORE</span><div><h3>Generative AI</h3><p>Prompt engineering, reference-led image creation and iterative visual direction.</p></div></article><article class="skill reveal delay3"><span class="num">04 / SHAPE</span><div><h3>Visual storytelling</h3><p>Art direction, cinematic concepts, typography and personal brand expression.</p></div></article></div></section>
