@@ -855,3 +855,121 @@
  .nf-margin .s-work{padding-left:17%}
  .nf-margin .tab{display:flex;gap:1em;align-items:baseline;margin-bottom:.6em}
 }
+
+.prev-glyph,.next-glyph{display:inline-block;width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;rotate:-45deg;vertical-align:middle}
+.prev-glyph{rotate:135deg}
+
+/* Résumés use subject headings for academic, editorial and craft work. */
+.nf .archive-group{padding-block:2.6cqw;border-top:1px solid var(--rule)}
+.nf .archive-group h3{font-size:clamp(24px,3.3cqw,72px)}
+.nf .credit{padding-block:.7em}
+.nf .credit strong{display:block}
+.nf .credit p{font-size:clamp(15px,1.4cqw,29px)}
+.nf :is(.offer,.archive-group,.piece) p{line-height:1.55}
+.nf :is(.s-skills,.s-services,.s-cv){min-height:0}
+.nf :is(.s-skills,.s-services,.s-cv) .chapter{margin-bottom:4.6cqw}
+.nf-paper .archive-group,.nf-brief .archive-group{display:grid;grid-template-columns:36% 1fr;gap:4%}
+.nf-paper .archive-group h3{font-style:italic}
+.nf-paper .credit{border-left:1px solid;padding-left:2em}
+.nf-paper .s-contact .links{padding-top:2.5cqw;border-top:1px solid}
+.nf-brief .archive-group{border-color:#92afd1}
+.nf-brief .archive-group h3{font-size:clamp(20px,2.5cqw,60px)}
+.nf-brief .credit{padding:.25em 0 1em}
+.nf-brief .credit+.credit{border-top:1px solid #a9c4df;padding-top:1em}
+.nf-brief .s-work{background:#fff}
+.nf-brief .pieces{gap:0 5cqw}
+.nf-brief .piece{border:0;border-radius:0;border-top:2px solid #0b3970;min-height:0;padding:3cqw 0 6cqw}
+.nf-brief .piece strong{display:block;border:0;padding:0 0 0 1em;border-left:.22em solid #3597e0}
+.nf-brief .s-skills ol{gap:1em 3em}
+.nf-brief .s-skills li{padding:.4em 0;border:0}
+.nf-brief .links a{padding:0;border-radius:0;color:inherit;background:none;text-decoration:underline}
+.nf-brief .s-contact h2{font:13cqw/1.3 Fsignature,cursive;color:#82cfff;rotate:-5deg;letter-spacing:0}
+.nf-bold .entry{border:0;border-top:3px solid;padding:2em 0;margin:0}
+.nf-bold .s-work .chapter{color:#f7f2dd}
+.nf-bold .s-work .chapter h2{font:700 clamp(16px,1.65cqw,34px) Arial,sans-serif;text-transform:uppercase;letter-spacing:.04em}
+.nf-bold .s-work .chapter{margin-bottom:2cqw}
+.nf-bold .s-services h3{font-size:clamp(38px,5cqw,100px)}
+.nf-signal .s-work .chapter h2{font-size:clamp(42px,9cqw,185px);letter-spacing:-.09em}
+.nf-signal .s-work .chapter{margin-bottom:2cqw}
+.nf-signal .reel-tools{justify-content:end}
+.nf-signal .s-about .letter{margin-left:auto;max-width:48ch}
+.nf-signal .s-about .chapter h2,.nf-echo .s-about .chapter h2{font:normal clamp(16px,1.65cqw,32px) Arial,sans-serif;letter-spacing:0}
+.nf-plan .chapter small{align-self:center;max-width:8em}
+.nf-plan .s-about .chapter{flex-direction:column;align-items:start}
+.nf-plan .s-about .chapter small{align-self:start}
+.nf-plan .s-work{border:0;background:#fffef5;color:#164687}
+.nf-plan .s-work :is(.number,.chapter small){color:#164687}
+.nf-plan .s-work .piece{border-top:1px dashed #16468780}
+.nf-plan .s-work .piece:first-child{border:0}
+.nf-plan .s-skills ol{gap:0;border:1px solid}
+.nf-plan .s-skills li{flex:1 0 auto;padding:1em}
+.nf-sprint .chapter small{font:clamp(17px,2cqw,38px) Fbold,Arial,sans-serif;border:2px solid;padding:.12em .5em;transform:skew(-9deg);line-height:1.1;white-space:nowrap;align-self:center}
+.nf-sprint .s-contact{border-top:2cqw dashed #171916}
+.nf-sprint .s-services .offers{gap:0;border-top:.5cqw solid var(--accent)}
+.nf-sprint .offer{padding-right:2.5cqw}
+.nf-muse .s-about .chapter,.nf-muse .s-skills .chapter,.nf-muse .s-contact .chapter,.nf-muse .links{justify-content:center;text-align:center}
+.nf-muse .s-about .chapter h2,.nf-muse .s-skills .chapter h2{font:italic clamp(24px,3cqw,68px) Georgia,serif}
+.nf-muse .s-cv .archive-group{border-top:1px dotted;text-align:right}
+.nf-muse .s-cv .archive-group:nth-child(even){text-align:left}
+.nf-muse .s-cv .archive-group h3{font:5cqw/1.4 Fbrush,cursive;letter-spacing:0}
+.nf-syntax .chapter h2:before{content:'./';font-family:monospace;color:var(--accent)}
+.nf-syntax .s-contact .chapter h2:before{content:''}
+.nf-syntax .s-skills li{border:0;padding:.2em 0}
+.nf-syntax .s-skills li:after{content:';';color:var(--accent)}
+.nf-syntax .s-services .offer{border-left:2px solid var(--accent);background:transparent}
+.nf-edition .chapter small{font:italic clamp(18px,2cqw,46px) Georgia,serif;align-self:center}
+.nf-edition .record{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(23cqw,100%),1fr))}
+.nf-edition .archive-group{padding-inline:2.3cqw}
+.nf-edition .archive-group h3{font-size:clamp(18px,2.2cqw,46px)}
+.nf-edition .archive-group+.archive-group{border-left:1px solid}
+.nf-split .s-services{background:#1829ad;color:#fff}
+.nf-split .s-services .offer{border-color:#ffffff91}
+.nf-split .s-services .offers{margin:0}
+.nf-split .s-skills li{font-size:clamp(23px,4cqw,99px)}
+.nf-split .s-about .chapter{justify-content:end}
+.nf-velvet .archive-group,.nf-cloister .archive-group{text-align:center;padding:4cqw 0}
+.nf-velvet .archive-group h3{color:var(--note);font-style:italic}
+.nf-velvet .credit strong{font-weight:normal}
+.nf-cloister .archive-group{border:0}
+.nf-cloister .archive-group+.archive-group{border-top:1px solid var(--rule)}
+.nf-cloister .s-cv .chapter{justify-content:center}
+.nf-cloister .credit{color:var(--ink)}
+.nf-cloister .credit strong{font:italic clamp(20px,2.8cqw,60px) Georgia,serif}
+.nf-echo .s-cv .entry{border:0;border-left:.5cqw solid;padding:1.5em 2em}
+.nf-echo .s-cv .entry:nth-child(even){background:#e4d9ff}
+.nf-phase .s-about .chapter small,.nf-phase .s-work .chapter small{min-width:5ch;white-space:nowrap}
+.nf-margin .s-about .chapter,.nf-margin .s-skills .chapter{justify-content:end}
+.nf-margin .chapter small{white-space:nowrap}
+@container(min-width:701px){
+ .nf-signal .s-work .matter:has(.reel-tools){margin-top:-6cqw}
+ .nf-plan .s-work .chapter{justify-content:space-between;flex-direction:row-reverse}
+ .nf-split .s-services,.nf-muse .s-services,.nf-syntax .s-cv,.nf-cloister .s-skills{display:grid;grid-template-columns:35% 60%;gap:5%;align-items:baseline}
+ .nf-split .s-services h2,.nf-muse .s-services h2,.nf-syntax .s-cv h2{font-size:4.3cqw}
+ .nf-muse .s-services .offers{margin:0}
+ .nf-syntax .s-cv .entry{grid-template-columns:24% 38% 1fr}
+ .nf-velvet .record{display:flex;flex-wrap:wrap;justify-content:center;gap:4%}
+ .nf-velvet .archive-group{flex:1 1 28%}
+ .nf-echo .s-cv .entry{margin-right:12%}
+ .nf-echo .s-cv .entry:nth-child(2){margin:0 6%}
+ .nf-echo .s-cv .entry:nth-child(3){margin:0 0 0 12%}
+ .nf-phase .s-work .chapter{justify-content:space-between;flex-direction:row-reverse}
+}
+@container(max-width:700px){
+ .nf-paper .archive-group,.nf-brief .archive-group,.nf-edition .record{display:block}
+ .nf .archive-group{padding:1.3em 0}
+ .nf .archive-group h3,.nf-muse .s-cv .archive-group h3{font-size:1.65rem;margin-bottom:.5em}
+ .nf-edition .archive-group+.archive-group{border-left:none}
+ .nf-brief .s-contact .chapter h2{font-size:15cqw}
+ .nf-muse .s-contact .links{align-items:center}
+ .nf-signal .reel-tools{justify-content:start}
+ .nf-sprint .chapter small{font-size:4.4cqw}
+ .nf-phase .chapter small{white-space:nowrap}
+ .nf-phase .s .chapter h2{font-size:6.7cqw}
+ .nf-cloister .s-contact .chapter h2{font-size:9.4cqw}
+ .nf-sprint .s-contact .chapter h2{font-size:10cqw}
+ .nf-echo .s-cv .entry{padding-inline:1em}
+}
+@media(prefers-reduced-motion:reduce){.nf *{transition:none!important;scroll-behavior:auto!important}}
+.nf-signal .pieces{scrollbar-width:thin}
+.dialog-body .nf .s,.preview-shell .nf .s{scroll-margin-top:0}
+.nf .chapter h2{text-wrap:balance}
