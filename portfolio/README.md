@@ -1,27 +1,23 @@
-# FolioHome v13
+# FolioHome V14
 
-Static portfolio studio source export. Includes eighteen original templates, default dark mode and light mode settings, distinct animations, template creation, HTML/CSS/JavaScript upload and isolated preview, local publishing, backup and HTML export.
+Serve this folder with a static web server or upload its contents to Cloudflare Pages. A local test server can be started with `python -m http.server 8000`. Open http://localhost:8000/ in a browser. No build step is required.
 
-## Run
-Serve this directory using a static HTTP server (for example: python -m http.server 8000) or upload its contents to Cloudflare Pages. The entry point is index.html. No build step is needed.
+## Lettering collection
 
-## Current limitations
-Drafts and local published snapshots are kept in browser localStorage. Public portfolio routing, database, authentication, billing and payment verification are not connected. Uploaded code is previewed in a sandbox; external resources and network requests are restricted. Files can be exported for separate hosting. Sample photography is credited in the corresponding fictional portfolio previews.
+All eighteen designs use live text. Studio, Paper and Brief open the gallery in burgundy, ivory and navy. Change the two lines under Cover lettering or leave them blank for the preset defaults. Short phrases work best. The original Folio Signature and Folio Brush fonts cover English letters. Other characters use browser fallback fonts.
 
-Do not upload secrets or private credentials.
+Projects take one entry per line. Separate the title, role, process, outcome and project URL with a vertical bar. Services use title and description. Optional sections disappear when empty. Old photo and cover URL fields are ignored when rendering these designs. Existing draft IDs and browser storage keys are unchanged. Uploaded custom code remains separate.
 
-## Original presets
-Studio uses alternating editorial spreads. Terminal uses an expandable directory. Brief pairs an academic record with project files. Frame uses a photographic sequence. Impact turns project titles into expandable posters. Quiet pairs a personal letter with case notes. Paper uses a numbered journal. Signal has a horizontally scrollable reel with previous and next controls.
+Press the arrows in a preview to change presets. Escape closes the preview. Section transitions play on entry and respect reduced motion. Editing text does not replay the entrance animations. Standalone HTML exports include the required typefaces and license notices. Keep the fonts folder and both CSS files beside the original app files on the server.
 
-The editor now supports a tagline and a list of services or focus areas. Empty optional sections are omitted. Existing template identifiers and local storage keys are unchanged. Keep presets.css, fonts and images alongside the original app files when deploying. The standalone export embeds the selected custom font and its license. User-supplied image URLs still require internet access. Frame uses a system serif.
+## Storage
 
-Design references
-- https://www.siteinspire.com/websites/category/portfolio
-- https://www.siteinspire.com/websites/category/photography
-- https://brutalistwebsites.com/asuk.work/
-- https://bruno-simon.com/
+Drafts and locally published snapshots use browser localStorage. Save a backup before clearing browser data. Public routing, authentication, billing and remote storage are not connected. Gallery prices are illustrative. Uploaded code runs in a sandbox with restricted network access. Never upload secrets.
 
-## New in V13
-The New filter shows Vesper (Gothic), Flux (Cyberpunk), Tide (Japanese woodblock), Opal (Art Deco), Memo (sketchbook), Form (Bauhaus), Groove (retro vinyl), Plan (blueprint), Bubble (Y2K) and Bare (minimal résumé). The new designs use the existing ₹50 per year display tier. Prices are illustrative.
+## Design research
 
-Use the featured arrows or swipe the homepage preview. In a template preview, the arrows follow the current gallery search and sort order. Press Escape to close. Reduced motion follows the operating system setting. The gallery, previews and exports share the same portfolio renderer.
+- https://www.awwwards.com/websites/typography/
+- https://bestportfolio.in/
+- https://www.wallofportfolios.in/
+- https://www.killerportfolio.com/by/mat-voyce
+- https://tympanus.net/codrops/2021/01/20/on-scroll-letter-animations/
