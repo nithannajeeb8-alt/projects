@@ -1,0 +1,17 @@
+(()=>{
+const still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+// word, font, background, ink, exit shape
+const L={home:['Folio','Fsignature','#fff','#111','inset(0 0 100% 0)'],creations:['Yours','Fbrush','#111','#fff','inset(0 0 0 100%)'],templates:['Choose','Fvelvet','#5a1018','#f7efe2','circle(0% at 50% 50%)'],settings:['Tune','Fsignature','#f1f1ee','#111','inset(50% 0)'],editor:['Write','Fbrush','#fff','#5a1018','inset(0 100% 0 0)'],code:['Build','Fcloister','#111','#fff','inset(0 50%)'],portfolio:['Hello','Fsignature','#5a1018','#fff','inset(100% 0 0 0)']};
+const page=()=>(location.hash.slice(1)||'home').split('/')[0];
+function load(){const c=L[page()];if(!c||still())return;document.querySelector('.fl')?.remove();const d=document.createElement('div');d.className='fl';d.setAttribute('aria-hidden','true');d.style.cssText=`--b:${c[2]};--f:${c[3]};--ff:${c[1]}`;if(c[4].startsWith('circle'))d.style.clipPath='circle(150% at 50% 50%)';const s=document.createElement('span');s.textContent=c[0];d.append(s);document.body.append(d);if(c[4].startsWith('circle'))d.animate([{clipPath:'circle(150% at 50% 50%)'},{clipPath:c[4]}],{delay:750,duration:500,fill:'forwards'}),d.style.animation='none';else d.style.setProperty('--x',c[4]);setTimeout(()=>d.remove(),1300)}
+const B={home:['Say it in your own hand','From blank to live',['Pick a lettering','Write your story','Export your site'],'Make it yours'],creations:['Every draft has a voice','Keep going',['Open a draft','Refine each line','Publish it'],'Your work'],templates:['Fifteen ways to sign','Choosing well',['Read the title aloud','Match it to your craft','Preview on your phone'],'Find your style'],settings:['Small details, your name','Before you share',['Check your name','Check your email','Keep a backup'],'All set']};
+const app=document.querySelector('#app');
+let io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.25});
+function bands(){const c=B[page()];if(!c||!app.firstElementChild||app.querySelector('.band'))return;app.insertAdjacentHTML('beforeend',`<section class="band flip"><h2>${c[0]}</h2></section><section class="band stick"><h2>${c[1]}</h2><ol>${c[2].map(x=>`<li>${x}</li>`).join('')}</ol></section><section class="band drift" aria-hidden="true"><h2>${c[3]} ${c[3]}</h2><h2>${c[3]} ${c[3]}</h2></section>`);app.querySelectorAll('.flip').forEach(x=>io.observe(x));drift()}
+function drift(){if(still())return;app.querySelectorAll('.drift').forEach(x=>{const r=x.getBoundingClientRect();x.style.setProperty('--p',Math.max(0,Math.min(1,(innerHeight-r.top)/(innerHeight+r.height))))})}
+new MutationObserver(bands).observe(app,{childList:true});addEventListener('scroll',drift,{passive:true});
+addEventListener('hashchange',load);load();bands();
+// shared-element morph: thumbnail to preview
+let thumb;document.addEventListener('click',e=>{thumb=e.target.closest('[data-action="preview"]')?.closest('.template')?.querySelector('.thumb')},true);
+const open=window.openPreset;if(open&&document.startViewTransition)window.openPreset=(...a)=>{const t=thumb;thumb=null;if(!t||a[1]||still())return open(...a);let d;t.style.viewTransitionName='folio-shared';document.startViewTransition(()=>{t.style.viewTransitionName='';open(...a);d=document.querySelector('#modal-root .dialog');if(d)d.style.viewTransitionName='folio-shared'}).finished.finally(()=>d&&(d.style.viewTransitionName=''))};
+})();

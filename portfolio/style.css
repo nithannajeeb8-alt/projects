@@ -522,3 +522,14 @@ body :is(button.btn,.round,.pill,.icon-btn,.creation-option,.avatar){position:re
  body .dialog-footer:has(.pager) .btn{padding-inline:8px}
  .dialog-footer:has(.pager) .ui-icon{display:none}
 }
+.cover-controls{border-block:1px solid var(--rim);margin:1.4em 0;padding:1.1em 0}
+.cover-controls h3{font:18px HomeBold,Arial,sans-serif;margin:0 0 1em}
+.cover-controls .cover-row{display:flex;align-items:center;justify-content:space-between}
+.cover-controls .cover-row label{margin:0}
+.cover-reset{background:none;color:var(--sub);font:13px HomeSans,sans-serif;padding:8px 0 8px 12px;border:0;text-decoration:underline;text-underline-offset:3px}
+.cover-reset:hover{color:var(--tone)}
+.cover-controls small{font-size:13px;line-height:1.45;color:var(--sub)}
+#live-preview .line{cursor:text;outline-offset:.1em}
+#live-preview .line:is(:hover,:focus-visible){outline:1px dashed currentColor}
+#cover-sample{display:none}
+@media(max-width:900px){#cover-sample{display:block;width:100%;aspect-ratio:1.65;overflow:hidden;border-radius:10px;max-width:460px;margin-bottom:1em}}
